@@ -1759,7 +1759,7 @@ button,input,select,textarea{font-family:inherit;font-stretch:inherit}
 .v4vk b{color:#f5f0eb;font-weight:600}
 @media (min-width:601px){.v3db .v4fan:not(.v4still){margin-right:calc(var(--w)*.16)}}
 /* Vorschau: ausgegraute Inhalte, Potenzial, Timeline */
-.v4gl{display:block;height:7px;margin:7px 0;border-radius:3px;background:#e3e7ec}
+.v4gz{display:block;height:7px;margin:7px 0;border-radius:3px;background:#e3e7ec}
 .v4pot{display:flex;gap:4px;margin-top:2px}.v4pot em{width:9px;height:9px;border-radius:50%;background:#dfe3e8}
 .v4sk .v4kk{color:#ff6b00}
 .v4tl{margin:16px 0 10px;font-size:10px;color:#6a7685}
@@ -5462,8 +5462,18 @@ function v2Oeffnen(modus) {
   /* Aufruf von der Website (?start=1): ohne Wartezeit öffnen */
   if (/[?&]start=1(&|$)/.test(location.search)) {
     var wb = $("wb");
-    if ((wb && !wb.hidden) || cur !== "intro") {
+    if (cur !== "intro") {
       card.classList.remove("direkt");
+      return;
+    }
+    /* gespeicherter Stand: von der Website aus direkt weitermachen (abgesendet: neu starten) statt erst die Frage zu zeigen */
+    if (wb && !wb.hidden) {
+      card.classList.remove("direkt");
+      var S0 = svLoad();
+      setTimeout(function () {
+        if (S0 && !S0.done) $("wbJa").click();
+        else st0.click();
+      }, 150);
       return;
     }
     var go = function () {
@@ -6548,7 +6558,7 @@ function v4Grafik(a, Zl, M) {
   var g = $("v4Gr"), S = v4Seg(a, Zl.zk);
   if (!g) { g = d.createElement("div"); g.id = "v4Gr"; g.className = "v4gr"; M.insertBefore(g, $("v2Pk")); }
   $("v2C2").style.display = "none"; $("v2Kz2").style.display = "none";
-  var kopf = '<div class="v4gk"><b data-z="' + Zl.zk + '">' + K.rund(Zl.zk) + '</b><span>Zielunternehmen ' + v2Esc(v4Wo(Zl.label)) + (Zl.c ? "<br>in " + Zl.c + " GeoClustern – je GeoCluster ein Anbieter Ihrer Branche, ab Ihrer Zusage" : "") + "</span></div>";
+  var kopf = '<div class="v4gk"><b data-z="' + Zl.zk + '">' + K.rund(Zl.zk) + '</b><span>Zielunternehmen ' + v2Esc(v4Wo(Zl.label)) + (Zl.c ? "<br>in " + Zl.c + (Zl.c === 1 ? " GeoCluster" : " GeoClustern") + " – je GeoCluster ein Anbieter Ihrer Branche, ab Ihrer Zusage" : "") + "</span></div>";
   var body;
   if (S.length > 1) {
     var mx = S[0].wert;
@@ -6739,7 +6749,7 @@ function v4Doc(a, Zl) {
     I.map(function (x, k) { return "<li><b>0" + (k + 1) + "</b><span><strong>" + v2Esc(x.k) + "</strong><em>" + v2Esc(x.t) + "</em></span><i>" + (3 + 2 * k) + "</i></li>"; }).join("") + "</ol>" +
     (mit ? '<div class="v4mp v4mps"><canvas id="v4DocC"></canvas></div><div class="v4lgd"><span><i class="o"></i><b>Ihr Zielgebiet</b> ' + v2Esc(String(Zl.label || "").replace(/^in /, "")) + (Zl.c ? " · " + Zl.c + " GeoCluster" : "") + "</span></div>" : "") + fuss(2) + "</div>";
   /* ausgegraute Zeilen: zeigen, dass das Dokument mehr enthält, ohne Inhalte vorwegzunehmen */
-  var gl = function (W) { return W.map(function (w) { return '<i class="v4gl" style="width:' + w + '%"></i>'; }).join(""); };
+  var gl = function (W) { return W.map(function (w) { return '<i class="v4gz" style="width:' + w + '%"></i>'; }).join(""); };
   var p3;
   if (S.length > 1) {
     p3 = '<div class="v4sh"><span class="v4kk">01 · Marktzahlen und Potenzial</span><h4>Wo die ersten Gespräche herkommen</h4></div><p class="v4ps">Zielbetriebe ' + v2Esc(wo) + ", je Zielgruppe und je GeoCluster – mit Bewertung.</p>" +
