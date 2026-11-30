@@ -1794,6 +1794,14 @@ button,input,select,textarea{font-family:inherit;font-stretch:inherit}
 .v4kk2{display:block;margin-top:18px}
 .v4kq{margin-top:16px}
 .v4tb th{white-space:nowrap}.v4tb td:nth-child(n+2),.v4tb th:nth-child(n+2){white-space:nowrap;width:1%}
+/* Mehrere Zielgruppen (30.11.): Rolle unter der Gruppe (Variante A), gruppierte Zeilen im Einstieg (Variante B) */
+.v4gl>span{min-width:0}
+.v4gr2{display:block;font-size:11.5px;line-height:1.35;color:var(--m);margin-top:1px}
+.v4gw .v4gl>span{font-style:normal}
+.v4rl{display:flex;flex-direction:column;gap:5px;margin:6px 0 4px}
+.v4rl>span{display:block;padding-left:10px;border-left:2px solid rgba(255,107,0,.55)}
+.v4rl i{font-style:normal;font-weight:700;color:var(--l)}
+.v4gl>b{white-space:nowrap;flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -6200,8 +6208,12 @@ var V4 = {
     return L;
   },
   einblicke: function (zk) {
-    try { var A0 = answers(), M0 = {}; v4Seg(A0, zk).forEach(function (s) { M0[s.id] = s.wert; }); V4.zgN = M0; } catch (e) { V4.zgN = {}; }
-    var Z = V4.zgs().slice(0, 4), out = [], used = [], arten = {};
+    /* Zielgruppen aus dem Modell (gleiche Liste und Reihenfolge wie die Balken); Prüfzugang V4.test nutzt seine eigene Liste */
+    var ZM = null;
+    try { if (!V4._t) { ZM = V4.zgModell(answers(), zk); var M0 = {}; ZM.alle.forEach(function (e) { M0[e.id] = e.basis; }); V4.zgN = M0; } } catch (e) { V4.zgN = {}; }
+    var Z0 = ZM ? ZM.alle.map(function (e) { return e.id; }) : V4.zgs();
+    if (Z0.length > 1) return V4.einblickeMehr(Z0, ZM);
+    var Z = Z0.slice(0, 4), out = [], used = [], arten = {};
     var woerter = function (t) { return t.toLowerCase().replace(/[^a-zäöüß ]/g, " ").split(/\s+/).filter(function (w) { return w.length > 3; }); };
     var aehnlich = function (t) { var A = woerter(t); return used.some(function (u) { var B = woerter(u), n = A.filter(function (w) { return B.indexOf(w) > -1; }).length; return n / Math.max(1, Math.min(A.length, B.length)) > 0.55; }); };
     var nimm = function (L, zg) {
@@ -6218,6 +6230,49 @@ var V4 = {
       while (out.length < 2 && nimm(D, null)) D = D.filter(function (c) { return used.indexOf(c.s.x) < 0; });
     }
     return out.slice(0, 3);
+  },
+  /* ---- Mehrere Zielgruppen (Regel 30.11.): erst die Abdeckung je Art prüfen, dann dieselbe Art für alle gezeigten Gruppen.
+     Ein Satz, der für mehrere gewählte Gruppen gilt (Satz der Obergruppe), erscheint einmal und nennt alle diese Gruppen.
+     Reicht keine Art für zwei Gruppen, kommen gruppenübergreifende Einblicke. ---- */
+  einblickeMehr: function (Z0, ZM) {
+    var Z = Z0.slice(0, V4MAXZG), C = {}, out = [], used = [];
+    var woerter = function (t) { return t.toLowerCase().replace(/[^a-zäöüß ]/g, " ").split(/\s+/).filter(function (w) { return w.length > 3; }); };
+    var aehnlich = function (t) { var A = woerter(t); return used.some(function (u) { var B = woerter(u), n = A.filter(function (w) { return B.indexOf(w) > -1; }).length; return n / Math.max(1, Math.min(A.length, B.length)) > 0.55; }); };
+    var nameVon = function (id) { var e = ZM && ZM.alle.filter(function (x) { return x.id === id; })[0]; return e ? e.name : v4ZgName(id); };
+    Z.forEach(function (zg) {
+      V4.kandidaten(zg).forEach(function (c) { var A = (C[c.s.a] = C[c.s.a] || {}); (A[zg] = A[zg] || []).push(c); });
+    });
+    Object.keys(C).forEach(function (art) { Object.keys(C[art]).forEach(function (zg) { C[art][zg].sort(function (x, y) { return (y.s.z === zg) - (x.s.z === zg) || y.w - x.w; }); }); });
+    var art = Object.keys(C).sort(function (x, y) { return Object.keys(C[y]).length - Object.keys(C[x]).length || V4.RANG[y] - V4.RANG[x]; })[0];
+    if (art && Object.keys(C[art]).length >= 2) {
+      var karten = [];
+      Z.forEach(function (zg) {
+        var L = C[art][zg];
+        if (!L) return;
+        /* derselbe Satz gilt schon für eine gezeigte Gruppe: diese Gruppe dort mitnennen */
+        var gleich = karten.filter(function (k) { return L.some(function (c) { return c.s === k.s; }); })[0];
+        if (gleich && L[0].s === gleich.s) { gleich.zg.push(zg); return; }
+        if (karten.length >= 3) return;
+        var c = L.filter(function (c) { return !aehnlich(c.s.x); })[0];
+        if (!c) { if (gleich) gleich.zg.push(zg); return; }
+        used.push(c.s.x);
+        karten.push({ s: c.s, zg: [zg] });
+      });
+      if (karten.length >= 2 || (karten.length === 1 && karten[0].zg.length >= 2)) {
+        karten.forEach(function (k) {
+          var f = V4.fassung(k.s, k.zg.length === 1 ? k.zg[0] : null, null), N = k.zg.map(nameVon);
+          f.zg = N.length <= 3 ? v4Und(N) : (BX[k.s.z] ? BX[k.s.z].n : v4Und(N));
+          f.zgIds = k.zg.slice();
+          out.push(f);
+        });
+        return out;
+      }
+    }
+    /* gruppenübergreifend */
+    used = [];
+    var D = V4.kandidaten(null).filter(function (c) { return !/(^|\s)(dafür|dort|davon|dabei|diese[nmrs]?)\b/i.test(c.s.x); });
+    D.forEach(function (c) { if (out.length < 2 && !aehnlich(c.s.x)) { used.push(c.s.x); var f = V4.fassung(c.s, null, null); f.zgIds = []; out.push(f); } });
+    return out;
   },
     /* ---- Brücke: Nutzen des Besuchers (Form A) ---- */
   fassung: function (s, zg, zk) {
@@ -6414,9 +6469,9 @@ function v4Prep(id) {
 
 }
 function v4KundenLab() {
-  try { var Z = v4Alle(), F = V4D.zf || {}, P = Z.map(function (id) { return F[id] && F[id][0]; }).filter(Boolean);
-    if (!P.length) return "";
-    return P.length === 1 ? P[0] : P.length + " Zielgruppen";
+  try { var Z = v4Alle().filter(function (id) { return !!v4ZgName(id); }), F = V4D.zf || {};
+    if (!Z.length) return "";
+    return Z.length === 1 ? (F[Z[0]] && F[Z[0]][0]) || v4ZgName(Z[0]) : Z.length + " Zielgruppen";
   } catch (e) { return ""; }
 }
 function v4Kunden() {
@@ -6493,7 +6548,23 @@ function v4Markt() {
   };
   window.__v4 = V4;
   /* Prüfzugang nur im Testmodus */
-  if (KP_TESTMODUS) window.__t = { name: function (id) { return BX[id].n; }, pre: function () { return ZG.pre.slice(); }, answers: function () { return answers(); }, zg: function () { return zgIds(); }, out: function () { return v3Out(); }, cur: function () { return cur; }, zl: function () { return v2Zahlen(answers()); },
+  if (KP_TESTMODUS) window.__t = {
+    zgSetzen: function (z) { ZT.ids = {}; ZT.bu = []; z.forEach(function (i) { if (i.indexOf("bu:") === 0) ZT.bu.push(i.slice(3)); else ZT.ids[i] = 1; }); },
+    /* Matrix-Test (nur Testmodus): Zielgruppen, Antworten und Variante setzen, Tendenz neu aufbauen */
+    fall: function (o) {
+      o = o || {};
+      if (o.zg) { ZT.ids = {}; ZT.bu = []; o.zg.forEach(function (i) { if (i.indexOf("bu:") === 0) ZT.bu.push(i.slice(3)); else ZT.ids[i] = 1; }); }
+      if (o.ans) Object.keys(o.ans).forEach(function (k) { if (o.ans[k] === null) delete ans[k]; else ans[k] = o.ans[k]; });
+      if (o.txt) Object.keys(o.txt).forEach(function (k) { txt[k] = o.txt[k]; });
+      if (o.ans && o.ans.teilregionen) [].forEach.call(d.querySelectorAll(".q.tr"), function (q) { q.hidden = q.dataset.land !== [].concat(ans.region || [])[0]; });
+      V4._var = o.vari || null; V4._zm = null; V4.gezeigt = []; V4.zeigtMarkt = false;
+      var f = flow();
+      if (f.indexOf("markt") > -1) try { v4Markt(); } catch (e) {}
+      render();
+      var a = answers(), M = V4.zgModell(a);
+      return { passt: !!(result && result.passt), flow: f, zl: v2Zahlen(a), n: M.n, rows: M.rows.map(function (r) { return [r.name, r.wert, r.rolle || ""]; }), alle: M.alle.map(function (e) { return { id: e.id, name: e.name, pl: e.pl, dat: e.dat, rolle: e.rolle, wert: e.wert, roh: e.roh }; }), gezeigt: V4.gezeigt, out: V2.out };
+    },
+    name: function (id) { return BX[id].n; }, pre: function () { return ZG.pre.slice(); }, answers: function () { return answers(); }, zg: function () { return zgIds(); }, out: function () { return v3Out(); }, cur: function () { return cur; }, zl: function () { return v2Zahlen(answers()); },
     /* Prüfmatrix: alle Tendenz-Texte je Typ × Gebiet × Terminart × Auftragswert × Größe, ohne Durchklicken */
     matrix: function () {
       V4D.zf.x = ["Hausverwaltungen", "Hausverwaltungen"]; V4D.zf.y = ["Industriebetriebe", "Industriebetrieben"];
@@ -6553,15 +6624,25 @@ function v4Rolle() {
   return v4Ort((t && t.rolle) || V4.rolle());
 }
 function v4Grafik(a, Zl, M) {
-  if (!M || Zl.zk == null || a.kunden === "Überwiegend B2C") return;
-  var g = $("v4Gr"), S = v4Seg(a, Zl.zk);
+  if (!M || Zl.zk == null || a.kunden === "Überwiegend B2C") {
+    /* nach „Zurück“ und geänderter Wahl keine alte Übersicht stehen lassen (wie beim ersten Aufbau) */
+    var g0 = $("v4Gr"); if (g0) { g0.remove(); if ($("v2C2")) $("v2C2").style.display = ""; if ($("v2Kz2")) $("v2Kz2").style.display = ""; }
+    return;
+  }
+  var g = $("v4Gr"), ZM = V4.zgModell(a, Zl.zk), S = ZM.rows, va = V4.vari();
   if (!g) { g = d.createElement("div"); g.id = "v4Gr"; g.className = "v4gr"; M.insertBefore(g, $("v2Pk")); }
   $("v2C2").style.display = "none"; $("v2Kz2").style.display = "none";
-  var kopf = '<div class="v4gk"><b data-z="' + Zl.zk + '">' + K.rund(Zl.zk) + '</b><span>Zielunternehmen ' + v2Esc(v4Wo(Zl.label)) + (Zl.c ? "<br>in " + Zl.c + (Zl.c === 1 ? " GeoCluster" : " GeoClustern") + " – je GeoCluster ein Anbieter Ihrer Branche, ab Ihrer Zusage" : "") + "</span></div>";
+  var kopf = ('<div class="v4gk"><b data-z="' + Zl.zk + '">' + K.rund(Zl.zk) + '</b><span>Zielunternehmen ' + v2Esc(v4Wo(Zl.label)) + (Zl.c ? "<br>in " + Zl.c + (Zl.c === 1 ? " GeoCluster" : " GeoClustern") + " – je GeoCluster ein Anbieter Ihrer Branche, ab Ihrer Zusage" : "") + "</span></div>").replace("in 1 GeoClustern", "in 1 GeoCluster");
   var body;
   if (S.length > 1) {
-    var mx = S[0].wert;
-    body = '<p class="v4gt">So verteilt sich Ihr Markt</p>' + S.map(function (s, i) { return '<div class="v4gb"><span class="v4gl"><span>' + v2Esc(s.name) + "</span><b>" + K.rund(s.wert) + '</b></span><i><em class="' + (i ? "" : "o") + '" style="--w:' + Math.max(3, Math.round((100 * s.wert) / mx)) + '%;--i:' + i + '"></em></i></div>'; }).join("");
+    var mx = Math.max.apply(null, S.map(function (s) { return s.wert || 0; })) || 1;
+    /* zweite Zeile je Gruppe: Variante A die entscheidende Rolle; „Weitere“ nennt in beiden Varianten ihre Gruppen */
+    var zweit = function (s) {
+      if (s.weitere) return s.pl ? s.pl : "";
+      if (va !== "a") return "";
+      return s.rolle ? "Gespräch mit " + s.rolle : "Gespräch mit der Person, die entscheidet";
+    };
+    body = '<p class="v4gt">So verteilt sich Ihr Markt</p><div data-jg="1">' + S.map(function (s, i) { var z2 = zweit(s); return '<div class="v4gb' + (s.weitere ? " v4gw" : "") + '"><span class="v4gl"><span>' + v2Esc(s.name) + (z2 ? '<small class="v4gr2">' + v2Esc(z2) + "</small>" : "") + "</span><b>" + v4Zahl(s.wert) + '</b></span><i><em class="' + (i ? "" : "o") + '" style="--w:' + (s.wert ? Math.max(3, Math.round((100 * s.wert) / mx)) : 0) + '%;--i:' + i + '"></em></i></div>'; }).join("") + "</div>";
   } else {
     var W = v4Waben(Zl.zk);
     body = '<p class="v4gt">Ihr Markt – GeoCluster für GeoCluster</p>' + W.svg.replace('class="v4wf"', 'class="v4wf v4wfd"') + '<p class="v4gn">Eine Wabe = rund ' + W.je + " Betriebe. Orange: Ihr erster GeoCluster.</p>";
@@ -6585,27 +6666,34 @@ function v4Tendenz(a) {
   if (result && !result.passt) {
     try {
       var Zx = v2Zahlen(a), nf = $("nfT"), m = $("v4Nf");
-      if (nf && Zx.zk != null) { if (!m) { m = d.createElement("p"); m.id = "v4Nf"; m.className = "v4nf"; nf.parentNode.insertBefore(m, nf); } m.innerHTML = "Ihr Markt: rund <b>" + K.rund(Zx.zk) + "</b> passende Zielunternehmen " + v2Esc(v4Wo(Zx.label)) + (Zx.c ? " in " + Zx.c + " Clustern." : "."); }
+      if (nf && Zx.zk != null) { if (!m) { m = d.createElement("p"); m.id = "v4Nf"; m.className = "v4nf"; nf.parentNode.insertBefore(m, nf); } m.innerHTML = "Ihr Markt: rund <b>" + K.rund(Zx.zk) + "</b> passende Zielunternehmen " + v2Esc(v4Wo(Zx.label)) + (Zx.c ? " in " + Zx.c + (Zx.c === 1 ? " Cluster." : " Clustern.") : "."); }
     } catch (e) {}
     return;
   }
   var t = v4Td(), Zl = v2Zahlen(a), zk = Zl.zk, st = (V2.out && V2.out.einstufung) || "normal";
+  var ZM = V4.zgModell(a, zk);
   if (!V4.gezeigt.length) try { V4.gezeigt = V4.einblicke(zk); } catch (e) {}
   /* 1 Leitfrage aufnehmen */
   var lf = (V4D.td.leitfrage || {})[a.leitfrage];
   if (lf) $("rk").textContent = lf;
   /* 2 Kopf: Urteil als Überschrift (weiß, ein oranges Wort) im Markt-Kasten, Zahlen zählen hoch */
-  var b0 = $("v2St").querySelector("b"), urteil = (b0 ? b0.textContent : "Passt zu unserer Arbeitsweise").replace(/^Passt/, "<em>Passt</em>"), M = $("v2M"), hv = $("v4Urteil");
+  var b0 = $("v2St").querySelector("b"), ut = b0 ? b0.textContent : "Passt zu unserer Arbeitsweise";
+  /* „Ihre Branche“ meint die Branche des Besuchers; bei mehreren Zielgruppen ohne „einer“, damit es nicht nach nur einer Zielgruppe klingt */
+  if (ZM.n > 1 && ut === "Passt – mit einer Ansprache für Ihre Branche") { ut = "Passt – mit eigener Ansprache für Ihre Branche"; if (V2.out && V2.out.einordnung) V2.out.einordnung = ut; }
+  var urteil = v2Esc(ut).replace(/^Passt/, "<em>Passt</em>"), M = $("v2M"), hv = $("v4Urteil");
   if (M && !hv) { hv = d.createElement("h2"); hv.id = "v4Urteil"; hv.className = "v4urteil"; M.insertBefore(hv, M.querySelector(".tag").nextSibling); }
   if (hv) hv.innerHTML = urteil;
   if (M) M.classList.add("v4kopf");
   v4Grafik(a, Zl, M);
+  var pk0 = $("v2Pk"); if (pk0 && ZM.n > 1) pk0.innerHTML = pk0.innerHTML.replace("auf genau diese Zielgruppe.", "auf genau diese Zielgruppen.");
   try { v4Paket(a); } catch (e) {}
   /* 3 Ihr Einstieg: stärkster Einblick, Gegenüber, Qualität, Ziel, Rollenteilung */
   var E = $("v2E"), tag = E && E.querySelector(".tag"), L = [], ein = V4.gezeigt[0];
   if (tag) tag.textContent = "Ihr Einstieg";
-  var g = v4Gegenueber(), b2c = a.kunden === "Überwiegend B2C";
-  if (!b2c && g) L.push(["Ansprechpartner", ("Die Gespräche setzen bei " + g + " an – dort fällt die Entscheidung.").replace("bei dem ", "beim ") + (/Geschäftsführ|Inhaber|Geschäftsleitung|Vorstand/.test(g) ? "" : " Wo es passt, sprechen wir zuerst mit der Geschäftsführung: Sie gibt das Thema an die Zuständigen weiter – und es kommt mit Rückendeckung von oben an.")]);
+  var b2c = a.kunden === "Überwiegend B2C", LH = {};
+  /* Ansprechpartner aus dem Zielgruppen-Modell: eine Gruppe konkret, mehrere nach Regel 3 (Variante A verweist auf die Übersicht mit den Rollen) */
+  var ap = b2c ? null : v4Ansprech(ZM, V4.vari(), Zl.zk != null && ZM.rows.length > 1);
+  if (ap) { L.push(["Ansprechpartner", ap.t]); LH.Ansprechpartner = ap.h; }
   var qk = [].concat(a.qualifiziert || []);
   L.push(["Qualität", "Jeder Termin hat die Vorqualifikation bestanden – " + (qk.length ? "Ihre Kriterien (" + qk.join(", ") + ") legen wir gemeinsam verbindlich fest." : "was ihn für Sie qualifiziert, legen wir gemeinsam fest.") + (a.kanal === "Mit einem Dienstleister" ? " Gezählt wird nur, was diese Kriterien erfüllt." : "")]);
   var vt = { "Über Empfehlungen und Messen": "Zu Empfehlungen und Messen kommt ein Kanal, den Sie planen: Gespräche entstehen, wenn Sie sie brauchen.", "Mit dem eigenen Team": "Ihr Team führt die Termine, die Akquise liegt bei uns – das Tagesgeschäft läuft weiter.", "Noch nicht systematisch": "Sie bauen Ihr Neugeschäft von Anfang an planbar auf – ohne dafür jemanden einzustellen." }[a.kanal];
@@ -6614,8 +6702,14 @@ function v4Tendenz(a) {
   var j = v4Jetzt(a);
   if (j) L.push(["Ihr Ziel", j]);
   if (ein && V4.gezeigt.indexOf(ein) > -1 && V4.zeigtMarkt) ein = null;
-  $("v2St").innerHTML = (ein ? '<div class="v4hl"><span class="v4z">' + v2Esc(ein.zg || "Ihr Markt") + "</span><p>" + v2Esc(ein.x) + '</p><p class="v4b">' + v2Esc(ein.b) + "</p></div>" : "") +
-    '<ul class="v4why">' + L.map(function (x) { return "<li><b>" + v2Esc(x[0]) + "</b><span>" + v2Esc(x[1]) + "</span></li>"; }).join("") + '</ul><p class="v4rb">' + v2Esc(v4Rolle()) + "</p>";
+  /* hervorgehobener Einblick: eine Gruppe wie bisher; mehrere: alle gezeigten Einblicke derselben Art, eine gemeinsame Brücke */
+  var hl = "";
+  if (ein && ZM.n > 1 && V4.gezeigt.length > 1) {
+    var BR = V4.gezeigt.map(function (e) { return e.b; }), br1 = BR.every(function (b) { return b === BR[0]; }) ? BR[0] : "Kennt man Sie schon, wenn der Bedarf entsteht, wird aus dem Angebot schneller ein Auftrag.";
+    hl = '<div class="v4hl" data-jg="1">' + V4.gezeigt.map(function (e) { return '<span class="v4z">' + v2Esc(e.zg || "Bei Ihren Zielbetrieben") + "</span><p>" + v2Esc(e.x) + "</p>"; }).join("") + '<p class="v4b">' + v2Esc(br1) + "</p></div>";
+  } else if (ein) hl = '<div class="v4hl"' + (ein.zg ? ' data-jg="1"' : "") + '><span class="v4z">' + v2Esc(ein.zg || "Ihr Markt") + "</span><p>" + v2Esc(ein.x) + '</p><p class="v4b">' + v2Esc(ein.b) + "</p></div>";
+  $("v2St").innerHTML = hl +
+    '<ul class="v4why">' + L.map(function (x) { return "<li><b>" + v2Esc(x[0]) + "</b><span>" + (LH[x[0]] || v2Esc(x[1])) + "</span></li>"; }).join("") + '</ul><p class="v4rb">' + v2Esc(v4Rolle()) + "</p>";
   $("v2Pf").style.display = "none";
   var fn = E && E.querySelector(".v2fn");
   if (fn) fn.style.display = "none";
@@ -6647,25 +6741,32 @@ function v4Tendenz(a) {
 
 /* Empfehlungen in der Ersteinschätzung: nur, was der Besucher nicht selbst weiß – aus unserer Erfahrung und seinen Angaben */
 function v4Empf(a, c, t, Zl, S0) {
-  var S = S0 || v4Seg(a, Zl && Zl.zk), F = V4D.zf || {}, top = S[0] && F[S[0].id] ? F[S[0].id][0] : "", P = [];
+  /* aus dem Zielgruppen-Modell; S0 nur für die Prüfmatrix (Beispielgruppen) */
+  var F = V4D.zf || {}, ZM = S0 ? { n: S0.length, groesste: S0[0] ? { pl: F[S0[0].id] ? F[S0[0].id][0] : S0[0].name } : null } : V4.zgModell(a, Zl && Zl.zk), n = ZM.n, P = [];
+  var top = ZM.groesste ? ZM.groesste.pl : "";
   var weg = c.lokal && c.vorort ? ", passend zu den Wegen Ihres Teams" : !c.lokal && c.vorort ? "; Ihre Termine vor Ort bündeln wir je Gebiet" : "";
-  if (Zl && Zl.c > 1) P.push({ k: "Startcluster", t: "welcher Ihrer " + Zl.c + " GeoCluster zuerst kommt" + (top ? " – dort, wo " + top + " am dichtesten sitzen" : "") + weg });
+  /* keine Leitgruppe im Fließtext: bei mehreren Gruppen allgemein; erlaubt ist nur der Fakt „größte“ */
+  var dicht = n === 1 && top ? " – dort, wo " + top + " am dichtesten sitzen" : n > 1 ? " – dort, wo Ihre Zielbetriebe am dichtesten sitzen" : "";
+  if (Zl && Zl.c > 1) P.push({ k: "Startcluster", t: "welcher Ihrer " + Zl.c + " GeoCluster zuerst kommt" + dicht + weg });
   else if (Zl && Zl.c === 1) P.push({ k: "Zuschnitt", t: "wie Ihr GeoCluster aufgeteilt wird und wo die ersten Gespräche stattfinden" + weg });
   else P.push({ k: "Startgebiet", t: "wo Ihr erstes Zielgebiet liegt und wie es zugeschnitten wird" + weg });
-  if (S.length > 1 && top) P.push({ k: "Reihenfolge", t: "welche Ihrer " + S.length + " Zielgruppen den Auftakt macht – " + top + " sind die größte, nicht immer die schnellste" });
-  P.push({ k: "Anlass", t: v4Ort(t.anlass, c) });
+  if (n > 1) P.push({ k: "Reihenfolge", t: "welche Ihrer " + n + " Zielgruppen den Auftakt macht" + (top ? " – " + top + " sind die größte, nicht immer die schnellste" : "") });
+  /* Typ-Texte gelten für alle Zielbetriebe; Einzahl „ihrer Branche“ wird bei mehreren Gruppen zur Mehrzahl */
+  var an = v4Ort(t.anlass, c);
+  if (n > 1 && an) an = an.replace(/\bihrer Branche\b/g, "ihren Branchen");
+  P.push({ k: "Anlass", t: an });
   P.push({ k: "Einstieg", t: v4Ort(c.hoch && t.einstieg_hoch ? t.einstieg_hoch : t.einstieg, c) });
   return P;
 }
 /* Was die Ersteinschätzung enthält – vier Punkte, mit den Angaben des Besuchers; die Leitfrage aus Schritt 1 steht vorn */
 function v4Inhalt(a, Zl, S) {
-  S = S || []; var F = V4D.zf || {}, top = S[0] && F[S[0].id] ? F[S[0].id][0] : "", mit = Zl && Zl.zk != null, wo = v4Wo(Zl && Zl.label), c = v4Ctx(a);
+  var ZM = V4.zgModell(a, Zl && Zl.zk), n = ZM.n, top = ZM.groesste ? ZM.groesste.pl : (ZM.alle[0] ? ZM.alle[0].pl : ""), mit = Zl && Zl.zk != null, wo = v4Wo(Zl && Zl.label), c = v4Ctx(a);
   var startT = { "So bald wie möglich": " – ab dem frühestmöglichen Start", "In den nächsten 1–2 Monaten": " – ab Ihrem Start in 1–2 Monaten", "In 3–6 Monaten": " – mit Vorlauf bis zu Ihrem Start in 3–6 Monaten" }[a.wunschstart] || "";
   var werT = { "Geschäftsführung": " für Ihre Geschäftsführung", "Eine Person im Vertrieb": " für Ihren Vertrieb", "Ein Vertriebsteam": " für Ihr Vertriebsteam" }[a.termine] || "";
   var L = {
-    markt: { k: "Marktzahlen mit Potenzialbewertung", t: mit ? "Rund " + K.rund(Zl.zk) + " Zielbetriebe " + wo + (S.length > 1 ? ", je Zielgruppe bewertet" : ", nach Größe und Dichte bewertet") : "Ihr Zielmarkt in Zahlen, nach Potenzial bewertet" },
+    markt: { k: "Marktzahlen mit Potenzialbewertung", t: mit ? "Rund " + K.rund(Zl.zk) + " Zielbetriebe " + wo + (n > 1 ? ", je Zielgruppe bewertet" : ", nach Größe und Dichte bewertet") : "Ihr Zielmarkt in Zahlen, nach Potenzial bewertet" },
     zeit: { k: "Timeline", t: "Wie lange jeder GeoCluster läuft und wann die ersten Termine in Ihrem Kalender stehen" + startT },
-    gcc: { k: "GCC-Strategie für Ihre Situation", t: "Angewendet auf " + (top ? top + (S.length > 1 ? " und Ihre weiteren Zielgruppen" : "") : "Ihre Zielgruppe") + ": Reihenfolge, Ansprache und der Effekt auf Ihren Markt – GeoCluster für GeoCluster sichtbarer" },
+    gcc: { k: "GCC-Strategie für Ihre Situation", t: "Angewendet auf " + (n > 1 ? "Ihre " + n + " Zielgruppen" : top ? top : "Ihre Zielgruppe") + ": Reihenfolge, Ansprache und der Effekt auf Ihren Markt – GeoCluster für GeoCluster sichtbarer" },
     erg: { k: "Erwartete Ergebnisse", t: "Qualifizierte Termine mit vorgewärmten Kontakten" + werT + (a.kapazitaet ? ", abgestimmt auf Ihre Kapazität von " + ({ "bis 10": "bis zu 10" }[a.kapazitaet] || a.kapazitaet) + " Terminen im Monat" : "") }
   };
   if (c.b2c) L.markt.t = "Ihr Markt und Ihre Kontakte, nach Potenzial bewertet";
@@ -6696,24 +6797,129 @@ function v4Paket(a) {
 /* ================= Vorschau der Ersteinschätzung (nach dem Mini-Generator) ================= */
 var V4MON = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 function v4Hex(cx, cy, r) { var p = []; for (var k = 0; k < 6; k++) { var an = (Math.PI / 180) * (60 * k - 30); p.push((cx + r * Math.cos(an)).toFixed(1) + "," + (cy + r * Math.sin(an)).toFixed(1)); } return p.join(" "); }
-function v4Seg(a, zk) {
-  var z = a.zielgruppe, N = (z && z.neu) || {}, S = [];
-  var one = function (ids, bu, name, id) {
-    try {
-      var b = JSON.parse(JSON.stringify(a));
-      b.zielgruppe.neu.ids = ids; b.zielgruppe.neu.bu = bu;
-      var r = K.zgZahl(b);
-      if (r && r.n) S.push({ name: name, wert: r.n, id: id });
-    } catch (e) {}
-  };
-  (N.ids || []).forEach(function (id) { if (BX[id]) one([id], [], BX[id].n, id); });
-  (N.bu || []).forEach(function (u) { var x = K.btBu(u); if (x) one([], [u], x.n, "bu:" + u); });
-  /* Einheitliche Zahlen: Die Teile ergeben nie mehr als das Ganze (Überschneidungen, Größenfilter) */
-  if (zk == null) try { zk = v2Zahlen(a).zk; } catch (e) {}
-  var sum = S.reduce(function (x, s) { return x + s.wert; }, 0);
-  if (zk && sum > zk) S.forEach(function (s) { s.wert = Math.round((s.wert * zk) / sum); });
-  return S.sort(function (x, y) { return y.wert - x.wert; }).slice(0, 6);
+/* ================= Zielgruppen-Modell (Regel „mehrere Zielgruppen“, 30.11.) =================
+   Eine Liste, einmal gebaut: gleiche Reihenfolge wie die Balken (nach Zahl), eine gemeinsame Obergrenze.
+   Alle Blöcke der Tendenz lesen nur diese Liste. Geltungsbereich jedes Bausteins: „alle“, „je Gruppe“ oder „eine Gruppe“
+   (nur bei genau einer Gruppe). Gruppenspezifische Merkmale bei ≥ 2 Gruppen nach Wert gruppieren (v4Gruppen). */
+var V4MAXZG = 6;
+/* Entwurfs-Schalter: ?var=a (Standard, Rollen in der Markt-Übersicht) oder ?var=b (gruppierte Zeilen in „Ihr Einstieg“) */
+V4.vari = function () { return V4._var || "a"; };   /* Noah 30.11.: Variante A fest (Rollen in der Markt-Übersicht) */
+function v4ZgName(id) { try { return id.indexOf("bu:") === 0 ? K.btBu(id.slice(3)).n : BX[id].n; } catch (e) { return ""; } }
+/* gewählte Zielgruppen aus den Antworten (nicht aus ZT: B2C und Eingrenzung leeren die Liste dort) */
+function v4ZgIds(a) {
+  if (!a || a.kunden === "Überwiegend B2C") return [];
+  var N = a.zielgruppe && a.zielgruppe.neu;
+  if (!N) return [];
+  var L = (N.ids || []).filter(function (id) { return BX[id]; }).concat((N.bu || []).filter(function (u) { try { return !!K.btBu(u); } catch (e) { return false; } }).map(function (u) { return "bu:" + u; }));
+  return L.filter(function (x, i) { return L.indexOf(x) === i; });
 }
+/* entscheidende Rolle einer Gruppe: nur gültige Sätze laut Kandidaten-Filter, der eigene Satz vor dem der Obergruppe */
+function v4ZgRolle(id) {
+  var L = V4.kandidaten(id).filter(function (c) { return c.s.a === "entscheider" && c.s.r && c.s.e !== "D"; });
+  L.sort(function (x, y) { return (y.s.z === id) - (x.s.z === id) || y.w - x.w; });
+  return L.length ? L[0].s.r : "";
+}
+/* Wert, den K.rund anzeigt (gleiche Rundung), als Zahl */
+function v4RundW(u) {
+  if (u == null) return null;
+  var p = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(u, 1))) - 1)), v = Math.round(u / p) * p;
+  return v >= 1e6 ? Math.round(u / 1e5) * 1e5 : v;
+}
+function v4Zahl(n) { return n == null ? "–" : Number(n).toLocaleString("de-DE"); }
+/* Teile auf ein Ganzes verteilen: Vielfache von st, Summe genau T (größter Rest), jede Gruppe mit Wert behält mindestens st */
+function v4Verteile(W, T, st) {
+  var S = W.reduce(function (x, w) { return x + w; }, 0), n = Math.round(T / st);
+  if (!S) return W.map(function () { return 0; });
+  var Q = W.map(function (w) { return (w * n) / S; }), F = Q.map(Math.floor), r = n - F.reduce(function (x, f) { return x + f; }, 0);
+  Q.map(function (q, i) { return i; }).sort(function (i, j) { return Q[j] - F[j] - (Q[i] - F[i]); }).slice(0, r).forEach(function (i) { F[i]++; });
+  W.forEach(function (w, i) { if (w > 0 && !F[i]) { var k = F.indexOf(Math.max.apply(null, F)); if (F[k] > 1) { F[k]--; F[i] = 1; } } });
+  return F.map(function (f) { return f * st; });
+}
+function v4Und(L) {
+  L = L.filter(Boolean);
+  if (L.length < 2) return L[0] || "";
+  var u = L.some(function (x) { return / und /.test(x); });
+  return L.slice(0, -1).join(", ") + (u ? " sowie " : " und ") + L[L.length - 1];
+}
+V4.zgModell = function (a, zk) {
+  a = a || answers();
+  if (zk === undefined) { try { zk = v2Zahlen(a).zk; } catch (e) { zk = null; } }
+  var ids = v4ZgIds(a), key = JSON.stringify([ids, zk, a.zielgruppe && a.zielgruppe.groesse, a.region, a.regionUmfang, a.teilregionen, V4.bid(), V4.land()]);
+  if (V4._zm && V4._zm.k === key) return V4._zm.m;
+  var F = V4D.zf || {};
+  var E = ids.map(function (id, i) {
+    var roh = null;
+    try {
+      var b = JSON.parse(JSON.stringify(a)), bu = id.indexOf("bu:") === 0;
+      b.zielgruppe.neu.ids = bu ? [] : [id]; b.zielgruppe.neu.bu = bu ? [id.slice(3)] : [];
+      var r = K.zgZahl(b); roh = r && r.n ? r.n : null;
+    } catch (e) {}
+    var nm = v4ZgName(id), f = F[id];
+    return { id: id, i: i, name: nm, pl: (f && f[0]) || nm, dat: (f && f[1]) || nm, roh: roh, wert: null, rolle: v4ZgRolle(id) };
+  });
+  E.sort(function (x, y) { return (y.roh || 0) - (x.roh || 0) || x.i - y.i; });
+  /* Zahlen: Teile = das angezeigte Ganze. Überschneidungen und Größenfilter werden anteilig ausgeglichen;
+     liegt das Ganze klar über der Summe (nicht nur Rundung), steht der Rest in einer eigenen Zeile. */
+  var H = zk != null ? v4RundW(zk) : null, R = E.reduce(function (x, e) { return x + (e.roh || 0); }, 0), rest = 0;
+  if (H && R) {
+    var p = Math.pow(10, Math.max(0, Math.floor(Math.log10(H)) - 1)), st = Math.max(1, Math.pow(10, Math.floor(Math.log10(H)) - 2)), T = H;
+    if (R < H - p) { T = Math.round(R / st) * st; rest = H - T; }
+    var V = v4Verteile(E.map(function (e) { return e.roh || 0; }), T, st);
+    E.forEach(function (e, i) { e.wert = e.roh ? V[i] : null; });
+  } else E.forEach(function (e) { e.wert = e.roh; });
+  /* Basis für „rechnerisch rund N“ (Doc 35 §4): ungerundet wie bisher, nur bei Überschneidung anteilig verkleinert */
+  E.forEach(function (e) { e.basis = e.roh ? (zk && R > zk ? Math.round((e.roh * zk) / R) : e.roh) : null; });
+  var rows = E.slice();
+  if (E.length > V4MAXZG) {
+    var T2 = E.slice(V4MAXZG - 1);
+    rows = E.slice(0, V4MAXZG - 1).concat([{ id: "weitere", weitere: true, teil: T2, name: T2.length + " weitere Zielgruppen", pl: v4Und(T2.map(function (e) { return e.pl; })), wert: T2.reduce(function (x, e) { return x + (e.wert || 0); }, 0) || null, rolle: "" }]);
+  }
+  if (rest > 0) {
+    var w = rows.filter(function (r) { return r.weitere; })[0];
+    if (w) w.wert = (w.wert || 0) + rest;
+    else rows.push({ id: "rest", weitere: true, teil: [], name: "Weitere Zielbetriebe", pl: "", wert: rest, rolle: "" });
+  }
+  var m = { alle: E, rows: rows, n: E.length, H: H, zk: zk, rest: rest, groesste: E[0] && E[0].roh ? E[0] : null };
+  V4._zm = { k: key, m: m };
+  return m;
+};
+/* Regel 3: gruppenspezifisches Merkmal nach Wert gruppieren; Gruppen ohne Wert stehen in „ohne“ (allgemeiner Satz) */
+function v4Gruppen(E, f) {
+  var G = [], O = [];
+  E.forEach(function (e) { var v = f(e); if (!v) { O.push(e); return; } var x = G.filter(function (g) { return g.v === v; })[0]; if (x) x.E.push(e); else G.push({ v: v, E: [e] }); });
+  return { G: G, O: O, n: G.length + (O.length ? 1 : 0) };
+}
+/* Ansprechpartner für „Ihr Einstieg“: Text (für V2.out) und HTML */
+var V4GF = /Geschäftsführ|Inhaber|Geschäftsleitung|Vorstand/;
+function v4Ansprech(M, vari, mitUebersicht) {
+  var bei = function (r) { return ("bei " + r).replace(/^bei dem /, "beim "); };
+  var zus = function (R) { return R.every(function (r) { return V4GF.test(r); }) ? "" : " Wo es passt, sprechen wir zuerst mit der Geschäftsführung: Sie gibt das Thema an die Zuständigen weiter – und es kommt mit Rückendeckung von oben an."; };
+  if (M.n < 2) {
+    var g = v4Gegenueber();
+    if (!g) return null;
+    var t1 = "Die Gespräche setzen " + bei(g) + " an – dort fällt die Entscheidung." + zus([g]);
+    return { t: t1, h: v2Esc(t1) };
+  }
+  var Q = v4Gruppen(M.alle, function (e) { return e.rolle; }), R = Q.G.map(function (g) { return g.v; });
+  if (!Q.G.length) return null;
+  if (Q.n === 1) {
+    var t2 = (M.n === 2 ? "In beiden Zielgruppen" : "In allen " + M.n + " Zielgruppen") + " setzen die Gespräche " + bei(R[0]) + " an – dort fällt die Entscheidung." + zus(R);
+    return { t: t2, h: v2Esc(t2) };
+  }
+  if (vari === "a" && mitUebersicht && M.n <= V4MAXZG) {
+    var t3 = "Die Gespräche setzen je Zielgruppe bei der Person an, die dort entscheidet – wer das ist, steht oben in der Übersicht Ihres Markts." + zus(R);
+    return { t: t3, h: v2Esc(t3) };
+  }
+  var Z = Q.G.map(function (g) { return [v4Und(g.E.map(function (e) { return e.pl; })), "mit " + g.v]; });
+  if (Q.O.length) Z.push([v4Und(Q.O.map(function (e) { return e.pl; })), "mit der Person, die dort entscheidet"]);
+  var ein = Z.length > 3 ? "Je Zielgruppe setzen die Gespräche bei der Person an, die entscheidet:" : "Die Gespräche setzen dort an, wo die Entscheidung fällt:";
+  return {
+    t: ein + " " + Z.map(function (z) { return z[0] + " " + z[1]; }).join("; ") + "." + zus(R),
+    h: v2Esc(ein) + '<span class="v4rl" data-jg="1">' + Z.map(function (z) { return "<span><i>" + v2Esc(z[0]) + "</i> " + v2Esc(z[1]) + "</span>"; }).join("") + "</span>" + v2Esc(zus(R))
+  };
+}
+/* alte Schnittstelle: Zeilen der Markt-Übersicht */
+function v4Seg(a, zk) { try { return V4.zgModell(a, zk).rows.map(function (r) { return { name: r.name, wert: r.wert, id: r.id }; }); } catch (e) { return []; } }
 function v4Waben(n) {
   var je = n <= 1200 ? 10 : Math.ceil(n / 120 / 50) * 50, g = Math.max(6, Math.min(120, Math.round(n / je))), o = Math.max(1, Math.round(g * 0.15)), cols = 15, r = 9, h = "";
   for (var i = 0; i < g; i++) {
@@ -6730,8 +6936,9 @@ function v4Doc(a, Zl) {
   if (!wrap) return;
   var fn = v3FirmaName(), pr = V4.name() || "Ihr Angebot", wo = v4Wo(Zl.label), heute = new Date(),
     dat = heute.getDate() + ". " + V4MON[heute.getMonth()] + " " + heute.getFullYear(),
-    zgN = [], S = v4Seg(a, Zl && Zl.zk);
-  try { v4Alle().slice(0, 2).forEach(function (id) { var n = id.indexOf("bu:") === 0 ? (K.btBu(id.slice(3)) || {}).n : (BX[id] || {}).n; if (n) zgN.push(n); }); } catch (e) {}
+    zgN = [], ZM = V4.zgModell(a, Zl && Zl.zk), S = ZM.rows;
+  /* Deckblatt: bis zu zwei Zielgruppen mit Namen, sonst die Anzahl (keine Auswahl einzelner Gruppen) */
+  if (ZM.n > 2) zgN.push(ZM.n + " Zielgruppen"); else ZM.alle.forEach(function (e) { if (e.name) zgN.push(e.name); });
   var titel = "Neue Kunden für " + pr + " " + wo,
     sub = "Wo " + wo + " Ihre Zielbetriebe sitzen, wer dort entscheidet – und wie Sie diese Gespräche vor Ihrem Wettbewerb führen.",
     logo = V4D.logo,
@@ -6752,18 +6959,18 @@ function v4Doc(a, Zl) {
   var p3;
   if (S.length > 1) {
     p3 = '<div class="v4sh"><span class="v4kk">01 · Marktzahlen und Potenzial</span><h4>Wo die ersten Gespräche herkommen</h4></div><p class="v4ps">Zielbetriebe ' + v2Esc(wo) + ", je Zielgruppe und je GeoCluster – mit Bewertung.</p>" +
-      '<table class="v4tb"><tr><th>Zielgruppe</th><th>Betriebe</th><th>je Cluster</th><th>Potenzial</th></tr>' +
-      S.map(function (s, i) { return "<tr" + (i ? "" : ' class="o"') + "><td>" + v2Esc(s.name) + "</td><td>≈ " + K.rund(s.wert) + "</td><td>" + (Zl.c > 1 ? "≈ " + K.rund(s.wert / Zl.c) : "–") + '</td><td><span class="v4pot"><em></em><em></em><em></em></span></td></tr>'; }).join("") + "</table>" +
+      '<table class="v4tb" data-jg="1"><tr><th>Zielgruppe</th><th>Betriebe</th><th>je Cluster</th><th>Potenzial</th></tr>' +
+      S.map(function (s, i) { return "<tr" + (i ? "" : ' class="o"') + "><td>" + v2Esc(s.name) + "</td><td>" + (s.wert ? "≈ " + v4Zahl(s.wert) : "–") + "</td><td>" + (Zl.c > 1 && s.wert ? "≈ " + K.rund(s.wert / Zl.c) : "–") + '</td><td><span class="v4pot"><em></em><em></em><em></em></span></td></tr>'; }).join("") + "</table>" +
       '<b class="v4uh">Bewertung und Begründung</b>' + gl([92, 80, 86, 64]) + '<p class="v4src">Aktive Unternehmen laut amtlicher Statistik, gerundet.</p>';
   } else if (mit) {
     var W = v4Waben(Zl.zk);
     p3 = '<div class="v4sh"><span class="v4kk">01 · Marktzahlen und Potenzial</span><h4>' + K.rund(Zl.zk) + " Zielbetriebe – GeoCluster für GeoCluster</h4></div>" + W.svg + gl([90, 84, 70]) + '<p class="v4src">Eine Wabe = rund ' + W.je + " Betriebe.</p>";
   } else p3 = '<div class="v4sh"><span class="v4kk">01 · Marktzahlen und Potenzial</span><h4>Ihr Zielmarkt in Zahlen</h4></div>' + gl([94, 88, 91, 76, 86, 60]);
   p3 = '<div class="v4pg">' + kopf + p3 + fuss(3) + "</div>";
-  var mon = function (k) { var d0 = new Date(); d0.setMonth(d0.getMonth() + k); return V4MON[d0.getMonth()].slice(0, 3); }, st = { "In den nächsten 1–2 Monaten": 1, "In 3–6 Monaten": 3 }[a.wunschstart] || 0;
+  var mon = function (k) { var d0 = new Date(); d0.setDate(1); d0.setMonth(d0.getMonth() + k); return V4MON[d0.getMonth()].slice(0, 3); }, st = { "In den nächsten 1–2 Monaten": 1, "In 3–6 Monaten": 3 }[a.wunschstart] || 0;
   var p4 = '<div class="v4pg v4sk">' + kopf + '<div class="v4sh"><span class="v4kk">02 · Timeline</span><h4>Wie lange jeder GeoCluster läuft</h4></div><div class="v4tl"><div class="v4tm">' + [0, 1, 2, 3, 4, 5].map(function (k) { return "<span>" + mon(st + k) + "</span>"; }).join("") + "</div>" +
     [[0, 2], [1, 3], [3, 2], [4, 2]].map(function (r, i) { return '<div class="v4tr"><span>GeoCluster ' + (i + 1) + '</span><i style="margin-left:' + (r[0] * 16.66) + "%;width:" + (r[1] * 16.66) + '%" class="' + (i ? "" : "o") + '"></i></div>'; }).join("") + "</div>" + gl([90, 82, 88, 64]) + fuss(4) + "</div>";
-  var p5 = '<div class="v4pg v4sk">' + kopf + '<div class="v4sh"><span class="v4kk">03 · GCC-Strategie</span><h4>Angewendet auf Ihre Situation</h4></div><b class="v4uh">Reihenfolge der Zielgruppen</b>' + (S.length > 1 ? '<ol class="v4rf">' + S.slice(0, 3).map(function (s) { return '<li>' + v2Esc(s.name) + '</li>'; }).join('') + '</ol>' : gl([90])) + gl([84, 70]) + '<b class="v4uh">Ansprache</b>' + gl([88, 94, 70]) + '<b class="v4uh">Effekt auf Ihren Markt</b>' + gl([84, 90, 58]) + '<span class="v4kk v4kk2">04 · Erwartete Ergebnisse</span>' + gl([80, 66]) + fuss(5) + "</div>";
+  var p5 = '<div class="v4pg v4sk">' + kopf + '<div class="v4sh"><span class="v4kk">03 · GCC-Strategie</span><h4>Angewendet auf Ihre Situation</h4></div><b class="v4uh">Reihenfolge der Zielgruppen</b>' + (S.length > 1 ? '<ul class="v4rf" data-jg="1">' + S.map(function (s) { return '<li>' + v2Esc(s.name) + '</li>'; }).join('') + '</ul>' : gl([90])) + gl([84, 70]) + '<b class="v4uh">Ansprache</b>' + gl([88, 94, 70]) + '<b class="v4uh">Effekt auf Ihren Markt</b>' + gl([84, 90, 58]) + '<span class="v4kk v4kk2">04 · Erwartete Ergebnisse</span>' + gl([80, 66]) + fuss(5) + "</div>";
   V4.docSeiten = [p1, p2, p3, p4, p5];
   V4.docListe = I;
   wrap.innerHTML = '<button type="button" class="v4fan" aria-label="Vorschau auffächern">' + v4Stapel(V4.docSeiten) + '</button><div class="v3dt"><b>Ihre Ersteinschätzung</b>' + (a.leitfrage ? '<span class="v4lf">Ausgerichtet auf Ihre Frage „' + v2Esc(a.leitfrage) + "“</span>" : "") + '<ul class="v4il">' +
