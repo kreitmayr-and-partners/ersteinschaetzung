@@ -37,7 +37,7 @@ if(!KP_TESTMODUS&&!KP_WEBHOOK&&window.parent===window){KP_TESTMODUS=true;try{con
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="description" content="Ihre kostenlose Ersteinschätzung für B2B-Neukundengewinnung: Markt, Zielbetriebe und Einstieg in wenigen Minuten. Antwort innerhalb von 24 Stunden (werktags)."><title>Ersteinschätzung – Kreitmayr &amp; Partners</title>
+<meta name="description" content="Ihre unverbindliche Ersteinschätzung für B2B-Neukundengewinnung: Markt, Zielbetriebe und Einstieg in wenigen Minuten. Antwort innerhalb von 24 Stunden (werktags)."><title>Ersteinschätzung – Kreitmayr &amp; Partners</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0B1521;--card:#141F2B;--line:rgba(138,166,204,.16);--o:#ff6b00;--l:#f5f0eb;--m:#9fb2c8;--b:#3d7bd9;--b2:#1c2d42}
@@ -1802,6 +1802,100 @@ button,input,select,textarea{font-family:inherit;font-stretch:inherit}
 .v4rl>span{display:block;padding-left:10px;border-left:2px solid rgba(255,107,0,.55)}
 .v4rl i{font-style:normal;font-weight:700;color:var(--l)}
 .v4gl>b{white-space:nowrap;flex:0 0 auto}
+
+/* ===================== Glasoptik wie die Website (Entwurf 04.12.2026, Noah: „rote Linie“ zur Website) =====================
+   Vorbild: kp-site src/styles/glas-karten.css + kp.css (--karte-*). Nur Gestaltung, keine Inhalte, keine Logik.
+   - Formularkarte (nur Desktop/Tablet ab 601 px, wo das Wabenmuster der Seite dahinter liegt): Glas mit Weichzeichnung (EIN backdrop-filter
+     auf einer eigenen Ebene .card::after, die Karte bleibt ohne Filter, damit Fußleiste/Dialoge eigenes Glas haben können).
+   - Handy: Karte füllt den Bildschirm, dahinter liegt nichts -> kein backdrop-filter; Kacheln und Felder bekommen dieselbe Glasoberfläche.
+   - Kacheln/Antwortfelder/Ergebnisfelder: leichte Tönung + dezenter Verlauf, weiche Lichtkante oben, Schatten innen unten, kein harter Rand,
+     Radius 6 px wie die Website-Karten. Hover (nur Zeigergeräte): oranger Rand + inneres Leuchten, kein äußeres Leuchten.
+   - Ausgewählt: oranger Rand + orange Tönung wie bisher. Buttons (Weiter, Zurück, Haupt-CTA) bleiben unverändert.
+   Zurücknehmen: diesen Block löschen (Sicherungen *.bak-2026-12-04). */
+:root{
+  --gk-bg:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015) 55%),rgba(16,27,41,.3);
+  --gk-bg-k:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 55%),rgba(16,27,41,.34);   /* antippbare Kacheln: eine Spur heller */
+  --gk-rand:rgba(245,240,235,.07);
+  --gk-sch:inset 0 10px 18px -12px rgba(255,255,255,.16),inset 0 -12px 20px -14px rgba(0,0,0,.45),0 14px 30px -18px rgba(0,0,0,.6);
+  --gk-sch-k:inset 0 7px 12px -8px rgba(255,255,255,.16),inset 0 -8px 12px -9px rgba(0,0,0,.45),0 8px 18px -12px rgba(0,0,0,.6);   /* kleine Elemente bis ca. 44 px */
+  --gk-hover:inset 0 10px 18px -12px rgba(255,255,255,.18),inset 0 -12px 20px -14px rgba(0,0,0,.45),inset 0 0 36px -10px rgba(255,107,0,.22),0 14px 30px -18px rgba(0,0,0,.6);
+  --gk-wahl-bg:linear-gradient(180deg,rgba(255,107,0,.09),rgba(255,107,0,.025) 60%),linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 55%),rgba(16,27,41,.34);
+  --gk-wahl:inset 0 0 0 1px rgba(255,107,0,.55),inset 0 10px 18px -12px rgba(255,214,180,.26),inset 0 -12px 20px -14px rgba(0,0,0,.45);
+  --gk-r:6px;
+  --gk-filter:blur(14px) saturate(1.4) brightness(.85);
+}
+
+/* ---------- Kacheln und Antwortfelder (antippbar) ---------- */
+:root .tile,:root .zpc{background:var(--gk-bg-k)!important;border:1px solid var(--gk-rand)!important;border-radius:var(--gk-r)!important;box-shadow:var(--gk-sch)!important}
+:root .chips .tile,:root .chc .chips .tile,:root #zgGr .tile,:root .tr .chips .tile,:root .rrb .rrt .tile,:root .v3ow .tile{box-shadow:var(--gk-sch-k)!important}
+:root .chip,:root .cw .chip,:root .hit.row,:root .v3c,:root .v3s,:root .btag,:root .bsel .sel{border-radius:var(--gk-r)}
+:root .chip:not([aria-pressed=true]),:root .cw .chip:not([aria-pressed=true]),:root .hit.row:not([aria-pressed=true]),:root .v3c:not([aria-pressed=true]),:root .v3s:not([aria-pressed=true]){background:var(--gk-bg-k);border-color:var(--gk-rand);box-shadow:var(--gk-sch-k)}
+:root .chip.pso:not([aria-pressed=true]),:root .cw .chip.sug:not([aria-pressed=true]),:root .chip.pso:not([aria-pressed=true]){border-color:rgba(255,107,0,.45)}
+/* keine gestrichelten Linien (Regelwerk) */
+:root .zgres .chip,:root .cw .chip.mo{border-style:solid}
+:root .root .lab{border-radius:var(--gk-r)}
+:root .row.br.open>.lab{background:var(--gk-bg-k);box-shadow:var(--gk-sch-k)}
+@media(hover:hover){
+  :root .tile:hover,:root .zpc:hover{border-color:rgba(255,107,0,.42)!important;box-shadow:var(--gk-hover)!important}
+  :root .chip:not([aria-pressed=true]):hover,:root .cw .chip:not([aria-pressed=true]):hover,:root .hit.row:not([aria-pressed=true]):hover,:root .v3c:not([aria-pressed=true]):hover,:root .v3s:not([aria-pressed=true]):hover{border-color:rgba(255,107,0,.42);box-shadow:var(--gk-hover)}
+}
+/* Touch: kein „hängender“ Hover nach dem Antippen (die ältere :hover-Regel hatte äußeres Leuchten) */
+@media(hover:none){
+  :root .tile:hover,:root .zpc:hover{border-color:var(--gk-rand)!important;box-shadow:var(--gk-sch)!important}
+  :root .chips .tile:hover,:root .chc .chips .tile:hover,:root #zgGr .tile:hover,:root .tr .chips .tile:hover,:root .rrb .rrt .tile:hover,:root .v3ow .tile:hover{box-shadow:var(--gk-sch-k)!important}
+}
+/* ausgewählt: klar orange (Rand, Tönung, Häkchen-Wabe wie bisher), ohne äußeres Leuchten */
+:root .tile[aria-checked=true],:root .tile[aria-pressed=true],:root .zpc[aria-pressed=true],
+:root .tile[aria-checked=true]:hover,:root .tile[aria-pressed=true]:hover,:root .zpc[aria-pressed=true]:hover{background:var(--gk-wahl-bg)!important;border-color:#ff6b00!important;box-shadow:var(--gk-wahl)!important}
+:root .tile.has:not([aria-pressed=true]){border-color:rgba(255,107,0,.55)!important}
+:root .v3c[aria-pressed=true]{background:var(--gk-wahl-bg);border-color:#ff6b00;box-shadow:var(--gk-wahl)}
+
+/* ---------- Felder und Tafeln (nicht antippbar: Glas ohne Hover) ---------- */
+:root .box,:root [data-id=result] .box,:root .amp,:root .kpi,:root .lk,:root .v2z,:root .v2pdf,:root .v3t,:root .v4e,:root .pers,:root .pdf,:root .q.chc{
+  background:var(--gk-bg);border-color:transparent;border-radius:var(--gk-r);box-shadow:var(--gk-sch)}
+:root .kpi,:root .lk{box-shadow:var(--gk-sch-k)}
+
+/* ---------- Dialoge ---------- */
+:root .vk,:root .ovb{border-radius:var(--gk-r);border-color:transparent;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 55%),rgba(18,29,42,.9);
+  box-shadow:inset 0 10px 18px -12px rgba(255,255,255,.18),inset 0 -12px 20px -14px rgba(0,0,0,.5),0 30px 70px rgba(0,0,0,.55)}
+:root .wb{border-radius:var(--gk-r)}
+
+/* ---------- Desktop/Tablet: die Formularkarte selbst aus Glas über dem Wabenmuster ---------- */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+@media (min-width:601px){
+  :root .card{isolation:isolate;border-radius:var(--gk-r);border-color:transparent;background-color:transparent;
+    box-shadow:inset 0 14px 24px -16px rgba(255,255,255,.14),inset 0 -16px 26px -18px rgba(0,0,0,.5),0 30px 80px rgba(2,8,16,.55)}
+  :root .card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01) 40%),rgba(11,21,33,.66);
+    -webkit-backdrop-filter:var(--gk-filter);backdrop-filter:var(--gk-filter);transition:opacity .32s var(--ez)}
+  :root .card.intro-on{box-shadow:none}
+  :root .card.intro-on::after{opacity:0}
+  /* Fußleiste: dasselbe Glas, Inhalt läuft weichgezeichnet darunter durch */
+  :root .card>.foot{background:rgba(11,21,33,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  :root .card.nofs .foot{background:linear-gradient(to top,rgba(11,21,33,.12) 60%,rgba(11,21,33,0));
+    -webkit-mask-image:linear-gradient(to top,#000 60%,transparent);mask-image:linear-gradient(to top,#000 60%,transparent)}
+  /* stehende Kopfzeile im Branchenbaum */
+  :root .bo .root{background:rgba(11,21,33,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  :root .rdsep span{background:#0f1925}
+  /* Dialoge: Formular dahinter weichgezeichnet */
+  :root .ov{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  :root .vk,:root .ovb{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 55%),rgba(18,29,42,.78)}
+  :root .wb{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 55%),rgba(16,27,41,.6);-webkit-backdrop-filter:var(--gk-filter);backdrop-filter:var(--gk-filter)}
+}
+}
+/* weniger Transparenz gewünscht: undurchsichtig wie bisher */
+@media (prefers-reduced-transparency:reduce){
+  :root{--gk-bg:linear-gradient(180deg,#182638,#132132);--gk-bg-k:linear-gradient(180deg,#182638,#132132)}
+  :root .card:not(.intro-on){background-color:#0B1521!important}
+  :root .card::after,:root .card>.foot,:root .bo .root,:root .ov,:root .wb{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  :root .card::after{display:none}
+  :root .card>.foot,:root .bo .root{background:#0B1521!important}
+  :root .card.nofs .foot{background:linear-gradient(to top,#0B1521 60%,rgba(11,21,33,0))!important;-webkit-mask-image:none;mask-image:none}
+  :root .vk,:root .ovb{background:radial-gradient(120% 90% at 20% 0%,#1a2836 0%,#141F2B 45%,#0f1823 100%)!important}
+  :root .wb{background:rgba(20,31,43,.94)!important}
+}
+/* ===================== Ende Glasoptik ===================== */
 </style>
 </head>
 <body>
@@ -2768,7 +2862,7 @@ addEventListener('message',function(e){var m=e.data;if(m&&m.type==='kp-consent')
 function abandon(){if(done||AN.gone||cur==='intro')return;AN.gone=true;ev('abandon',{step:cur,sek:Math.round((Date.now()-AN.t0)/1000)})}
 addEventListener('pagehide',abandon);d.addEventListener('visibilitychange',function(){if(d.hidden)abandon();});
 try{window.parent.postMessage({type:'kp-ready'},'*')}catch(e){}
-var SUB=function(){return innerWidth<600?'Ersteinschätzung anfordern':'Ersteinschätzung anfordern – kostenlos'};
+var SUB=function(){return innerWidth<600?'Ersteinschätzung anfordern':'Ersteinschätzung anfordern – unverbindlich'};
 function has(k,v){return (ans[k]||[]).indexOf(v)>-1}
 var LAENDER=['Deutschland','Österreich','Schweiz'];
 function laender(){return LAENDER.filter(function(l){return has('region',l)})}
