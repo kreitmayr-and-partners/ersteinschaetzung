@@ -3560,7 +3560,7 @@ function brRender(keep){var v=$('brView'),s=byId.branche,q=$('brSuche').value.tr
    if(on&&r.so)h+=soIn(r.i,OB.txt[r.i],'Ihre Branche in wenigen Worten');
    if(on&&OB.lvl===3&&!r.so)h+='<ul class="t lv1 lv2">'+r.k.map(function(k){var o=OB.k.indexOf(k[0])>-1;return '<li class="'+(so(k[0])?'sonst':'')+'"><div class="row kern" data-st="'+(o?'full':'none')+'"><button type="button" class="lab" data-ok="'+k[0]+'" aria-pressed="'+o+'">'+HXC()+'<span>'+esc(k[1])+'</span></button></div>'+(o&&so(k[0])?soIn(k[0],OB.txt[k[0]],'Kernbereich kurz beschreiben'):'')+'</li>'}).join('')+'</ul>';
    h+='</li>'});h+='</ul></div>';sub=OB.lvl===2?'Welche Branche passt am besten?':'Mehrfachauswahl möglich'}
- $('sub-br').textContent=sub;brHead();v.innerHTML=h;s.scrollTop=keep?st:0;swRun(SW)}
+ $('sub-br').textContent=sub;brHead();preHinweis();v.innerHTML=h;s.scrollTop=keep?st:0;swRun(SW)}
 function brGo(fn,t,sel,pl){var r0=t?t.getBoundingClientRect():null;fn();var el=sel?$('brView').querySelector(sel):null;flip(r0,el);if(pl)pulse9($('brView').querySelector('.lv2'));ui()}
 $('brView').addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var ds=t.dataset;
  if('bi' in ds){t.parentNode.classList.add('pick');t.classList.add('ch');return setTimeout(function(){brGo(function(){if(OB.b!==ds.bi){OB.r=null;OB.k=[]}OB.b=ds.bi;OB.lvl=2;ownSync();brRender()},t,'.root',0)},RM()?0:260)}
@@ -3841,8 +3841,8 @@ function kpZgJe(z){try{var pre=(z.vorauswahl||[]),fin=[].concat((z.neu&&z.neu.bu
  return alle.map(function(c){return {code:c,name:kpNm(c),vorausgewaehlt:pre.indexOf(c)>-1,gewaehlt:fin.indexOf(c)>-1||fin.some(function(f){return f.indexOf(c+'.')===0})}})}catch(e){return []}}
 var kpLast={id:'',email:''};   // v18 Wix P8: Lead-ID bei erneutem Senden (gleiche E-Mail) behalten
 function submit(){msg('');if(!chk())return;setBusy(true);var em0=$('email').value.trim().toLowerCase();reqId=kpLast.id&&kpLast.email===em0?kpLast.id:'kp'+Date.now()+Math.random().toString(36).slice(2,7);kpLast={id:reqId,email:em0};
- var a=answers(),r,web=$('web').value.trim();if(web)a.website=web.slice(0,120);r=K.evaluate(a);a.persona=r.persona;if(r.personaNeben)a.personaNeben=r.personaNeben;a.herkunft=herkunft(a,r);
- var data={pfad:a.pfad,answers:a,result:r,website:a.website||'',wunschkunden:a.wunschkunden||'',name:$('name').value.trim(),firma:$('firma').value.trim(),email:$('email').value.trim(),telefon:telV(),consent:true,agb:true,anrede:$('anrede').value,rolle:$('rolle').value.trim(),v2:v3Out(),tendenzVorher:prev?(prev.passt?prev.potenzial+' · Paket '+prev.paket:'passt nicht'):'',page:d.referrer||'',formVersion:'v4.0',
+ var a=answers(),r,web=$('web').value.trim();if(web)a.website=web.slice(0,120);r=K.evaluate(a);a.persona=r.persona;if(r.personaNeben)a.personaNeben=r.personaNeben;a.herkunft=herkunft(a,r);if(PRE.von)a.herkunft.einstieg=PRE.von;if(preUnveraendert()){a.herkunft.branche='vorbelegt';a.herkunft.brancheNeu='vorbelegt'}
+ var data={pfad:a.pfad,answers:a,result:r,website:a.website||'',wunschkunden:a.wunschkunden||'',name:$('name').value.trim(),firma:$('firma').value.trim(),email:$('email').value.trim(),telefon:telV(),consent:true,agb:true,anrede:$('anrede').value,rolle:$('rolle').value.trim(),v2:v3Out(),tendenzVorher:prev?(prev.passt?prev.potenzial+' · Paket '+prev.paket:'passt nicht'):'',page:d.referrer||'',einstieg:PRE.von||'',formVersion:'v4.0',
   rueckruf:$('rr').checked?{gewuenscht:true,zeitfenster:ans.rueckrufZeit||''}:null,antwortformat:$('rr').checked?'Telefon':'Mail',
   leadId:reqId,zeitstempel:kpNow(),fokusKernbereichName:a.fokusKernbereich?kpNm(a.fokusKernbereich):'',
   zielgruppeKlartext:a.zielgruppe?{vorauswahlNamen:(a.zielgruppe.vorauswahl||[]).map(kpNm),endauswahlNamen:a.zielgruppe.namen||[],je:kpZgJe(a.zielgruppe),vorauswahlGeaendert:!!a.zielgruppe.vorauswahlGeaendert,groesseVorbelegt:!!a.zielgruppe.groesseVorbelegt}:null,
@@ -4069,6 +4069,31 @@ function svGo(S){try{svApply(S)}catch(e){kpHeal('svApply '+e.message)}var to=S.c
  $('wbJa').addEventListener('click',function(){zu();svGo(S)});
  $('wbNeu').addEventListener('click',function(){svClear();zu();setTimeout(function(){try{st0.focus({preventScroll:true})}catch(e){}},40)});
  st0.addEventListener('click',function(){if(!wb.hidden&&!wb.classList.contains('zu')){svClear();zu()}},true)})();
+/* Website-Branchenübersicht (11.12.2026): ?branche=<Anbieter-ID>&von=branchen wählt die Branche vor – wie eine Auswahl über die Suche
+   (Bereich › Branche › Kernbereich; die Zielgruppen-Vorauswahl ergibt sich daraus wie sonst auch). Sichtbar und änderbar im Schritt „Branche“.
+   Unbekannte oder fehlende ID: alles wie bisher. Gespeicherter Stand („Weitermachen“):
+   – keiner oder schon abgeschickt → Vorauswahl gilt (Start wie neu);
+   – begonnen mit derselben Branche → einfach weitermachen;
+   – begonnen mit anderer Branche → Besucher entscheidet: „Weitermachen“ (eigene Angaben, Link wird ignoriert) oder „Neu mit … starten“.
+   Tracking: herkunft.einstieg = „Branchenübersicht“, herkunft.branche/brancheNeu = „vorbelegt“, solange unverändert; Lead-Feld einstieg. */
+var PRE=(function(){var q=location.search,m=/[?&]branche=([^&#]*)/.exec(q),v=/[?&]von=([^&#]*)/.exec(q),o={id:null,r:null,k:null,n:'',an:false,von:''},id,p,e;
+ if(v&&v[1]==='branchen')o.von='Branchenübersicht';if(!m)return o;
+ try{id=decodeURIComponent(m[1]).trim()}catch(x){return o}
+ p=cid(id);e=BX[p];if(!e||(e.t!=='k'&&e.t!=='r')||so(p))return o;
+ o.id=p;o.r=e.t==='k'?e.p:p;o.k=e.t==='k'?p:null;o.n=e.n;return o})();
+function preSetzen(){OB.b=bOf(PRE.r).i;OB.r=PRE.r;OB.k=PRE.k?[PRE.k]:[];OB.txt={};OB.lvl=3;ownSync();PRE.an=true}
+function preGleich(ob){return !!PRE.id&&!!ob&&ob.r===PRE.r&&(!PRE.k||(ob.k||[]).indexOf(PRE.k)>-1)}
+function preUnveraendert(){return PRE.an&&preGleich(OB)}
+function preHinweis(){var p=$('rfPre'),h=$('h-branche');if(!p){if(!PRE.id)return;p=d.createElement('p');p.className='rfb';p.id='rfPre';h.parentNode.insertBefore(p,h)}
+ var on=preUnveraendert();p.hidden=!on;if(on)p.textContent=PRE.von?'Aus der Branchenübersicht übernommen – Sie können die Auswahl hier ändern.':'Bereits vorausgewählt – Sie können die Auswahl hier ändern.'}
+(function(){if(!PRE.id){if(PRE.von)ev('einstieg',{quelle:'branchen'});return}
+ ev('einstieg',{quelle:PRE.von?'branchen':'link',branche:PRE.id});
+ var S=svLoad(),wb=$('wb');
+ if(!S||S.done){preSetzen();return}
+ if(preGleich(S.OB)){PRE.an=true;return}
+ wb.dataset.frage='1';
+ $('wbT').textContent='Willkommen zurück – Sie hatten bereits begonnen. Mit Ihren Angaben weitermachen oder neu mit „'+PRE.n+'“ starten?';
+ $('wbNeu').addEventListener('click',function(){preSetzen();setTimeout(function(){st0.click()},380)})})();
 /* Aufruf von der Website (?start=1): Der Start-Knopf wirkt wie gerade gedrückt (Impuls), das Formular öffnet sich von selbst.
    Gibt es einen gespeicherten Stand, bleibt die Frage „Weitermachen?“ stehen. */
 (function(){return;
@@ -5570,6 +5595,7 @@ function v2Oeffnen(modus) {
     /* gespeicherter Stand: von der Website aus direkt weitermachen (abgesendet: neu starten) statt erst die Frage zu zeigen */
     if (wb && !wb.hidden) {
       card.classList.remove("direkt");
+      if (wb.dataset.frage) return;   /* Link aus der Branchenübersicht mit anderer Branche als im begonnenen Stand: Besucher wählt (11.12.) */
       var S0 = svLoad();
       setTimeout(function () {
         if (S0 && !S0.done) $("wbJa").click();
