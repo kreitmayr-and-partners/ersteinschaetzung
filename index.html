@@ -4963,7 +4963,7 @@ function v2Profil(a, r, Zl, gr) {
   } catch (x) {}
   if (a.branche || a.brancheFrei) P.push(["Eignung Ihrer Branche", e, e === 1 ? "mit eigener Ansprache" : e === 2 ? "gut" : "sehr gut"]);
   if (Zl.zk != null) {
-    var m = Zl.zk < 500 ? 1 : Zl.zk < 2000 ? 2 : 3;
+    var m = Zl.zk <= 100 ? 1 : Zl.zk < 2000 ? 2 : 3;
     P.push(["Größe Ihres Zielmarkts", m, m === 1 ? (Zl.zk < 50 ? "ausbaufähig" : "ideal für einen Sprint") : m === 2 ? "gut" : "groß"]);
   }
   var fg = { "Ja, regelmäßig": 3, Teilweise: 2, Kaum: 1 }[a.folgegeschaeft];
@@ -4995,7 +4995,7 @@ function v2Termine(a, r) {
   T.kap = cap && cap < T[1] ? cap : null;
   return T;
 }
-/* Sprint (50–499 Zielunternehmen): welche benachbarte Zielgruppe hebt den Markt über 500? */
+/* Sprint (50–100 Zielunternehmen): welche benachbarte Zielgruppe hebt den Markt über 100 (laufende Zusammenarbeit)? */
 function v3Ausbau(a, Zl) {
   try {
     var z = a.zielgruppe,
@@ -5024,7 +5024,7 @@ function v3Ausbau(a, Zl) {
         n = (K.zgZahl(b) || {}).n;
       } catch (x) {}
       if (n == null || n <= Zl.zk) return;
-      var ok = n >= 500;
+      var ok = n > 100;
       if (!best || (ok && !best.ok) || (ok === best.ok && (ok ? n < best.n : n > best.n))) best = { id: k, name: X[k].n, n: n, ok: ok };
     });
     return best;
@@ -5072,7 +5072,7 @@ function v2Render() {
     AN = v2Anpassungen(a, r, Zl, gr),
     TM = v2Termine(a, r);
   /* Einordnung */
-  var stufe3 = Zl.zk == null ? "normal" : Zl.zk >= 500 ? "normal" : Zl.zk >= 50 ? "sprint" : "erweitern",
+  var stufe3 = Zl.zk == null ? "normal" : Zl.zk > 100 ? "normal" : Zl.zk >= 50 ? "sprint" : "erweitern",   /* SPRINT-2026-12-13: Sprint 50–100 */
     AB = stufe3 !== "normal" ? v3Ausbau(a, Zl) : null,
     PR3 = v3Profil(a);
   var st = stufe3 === "sprint" ? "Passt – als gezielter Start" : stufe3 === "erweitern" ? "Passt – mit erweitertem Zielmarkt" : AN.length ? "Passt – mit einer Ansprache für Ihre Branche" : "Passt zu unserer Arbeitsweise";
@@ -5978,7 +5978,7 @@ function v2Pdf() {
 
 /* ---------- Terminvorschläge (Danke-Seite) ----------
    Grundsatz: Das Gespräch immer so früh wie möglich – der Wunschstart verschiebt es nie nach hinten.
-   Interne Kette (nur Close): Konzept 1–3 WT, Rückfragen/Angebot 1–2 WT, Vorlauf 1–2 Wochen, erste Termine ca. 1 Woche danach. */
+   Interne Kette (nur Close): Konzept 1–3 WT, Rückfragen/Angebot 1–2 WT, Vorbereitung 1–2 Wochen, erste Termine ca. 1 Woche danach. */
 var V3T = { runde: 0, saetze: 0, zeigt: [], gesehen: {}, zr: "tage", monat: null, fertig: false },
   V3FEI = {
     alle: ["2026-12-25", "2026-12-26", "2027-01-01", "2027-03-29", "2027-05-06", "2027-05-17", "2027-12-25", "2027-12-26"],
@@ -6881,7 +6881,7 @@ function v4Empf(a, c, t, Zl, S0) {
 /* Was die Ersteinschätzung enthält – vier Punkte, mit den Angaben des Besuchers; die Leitfrage aus Schritt 1 steht vorn */
 function v4Inhalt(a, Zl, S) {
   var ZM = V4.zgModell(a, Zl && Zl.zk), n = ZM.n, top = ZM.groesste ? ZM.groesste.pl : (ZM.alle[0] ? ZM.alle[0].pl : ""), mit = Zl && Zl.zk != null, wo = v4Wo(Zl && Zl.label), c = v4Ctx(a);
-  var startT = { "So bald wie möglich": " – ab dem frühestmöglichen Start", "In den nächsten 1–2 Monaten": " – ab Ihrem Start in 1–2 Monaten", "In 3–6 Monaten": " – mit Vorlauf bis zu Ihrem Start in 3–6 Monaten" }[a.wunschstart] || "";
+  var startT = { "So bald wie möglich": " – ab dem frühestmöglichen Start", "In den nächsten 1–2 Monaten": " – ab Ihrem Start in 1–2 Monaten", "In 3–6 Monaten": " – passend zu Ihrem Start in 3–6 Monaten" }[a.wunschstart] || "";
   var werT = { "Geschäftsführung": " für Ihre Geschäftsführung", "Eine Person im Vertrieb": " für Ihren Vertrieb", "Ein Vertriebsteam": " für Ihr Vertriebsteam" }[a.termine] || "";
   var L = {
     markt: { k: "Marktzahlen mit Potenzialbewertung", t: mit ? "Rund " + K.rund(Zl.zk) + " Zielbetriebe " + wo + (n > 1 ? ", je Zielgruppe bewertet" : ", nach Größe und Dichte bewertet") : "Ihr Zielmarkt in Zahlen, nach Potenzial bewertet" },
@@ -7153,7 +7153,242 @@ addEventListener("resize", function () { try { v4DocScale(); } catch (e) {} });
   };
 })();
 
+/* DANKE-2026-12-12 */
+/* Danke-Seite übersichtlicher (12.12.): Variante „a“ oder „b“; leer = bisherige Darstellung.
+   Nur Reihenfolge, Sichtbarkeit und Texte – v3Senden/kp-termin, V3T.zr („zeitraum“) und die Vertiefung bleiben unverändert. */
+var KP_DANKE = 'b', KP_DANKE_UMSCHALTER = false;
+(function () {
+  try {
+    var m = /[?&]danke=(0|a|b)\b/.exec(location.search);
+    if (KP_TESTMODUS && m) KP_DANKE = m[1] === '0' ? '' : m[1];
+  } catch (e) {}
+})();
+var DK = { o: null };
+function dkSek() { return document.querySelector('section[data-id=done]'); }
+function dkName() { return (typeof KP_PERSON !== 'undefined' && KP_PERSON && KP_PERSON.name) || 'Noah Kreitmayr'; }
+/* Ansprechpartner wie im Lead (KP_PERSON, abwechselnd Noah/Elia); die Rollenteilung (Doc 35, Form B) wird der Grund für das Gespräch */
+function dkTs(v) {
+  var f = $('v4Fin'), r = f ? v2Esc(f.textContent.trim()) : '';
+  if (v === 'b') return r ? r + ' Wie das in Ihrem Markt aussieht, besprechen wir gemeinsam.' : 'Wir gehen Ihre Ersteinschätzung gemeinsam durch.';
+  return r;
+}
+function dkMeta() { return '30 Minuten per Teams mit ' + dkName() + ' – wann passt es Ihnen?'; }
+function dkRrSync() {
+  var b = $('dkRr'), rr = $('v3Rr');
+  if (!b || !rr) return;
+  b.hidden = !rr.hidden || ($('rr') && $('rr').checked) || V3T.fertig;
+}
+function dkV(v) {
+  var sec = dkSek(), t = $('v3T');
+  if (!sec || !t) return;
+  if (!DK.o) {
+    var h3 = t.querySelector('.v3th3'), ts = t.querySelector('.v3ts');
+    DK.o = { t: [].slice.call(t.children), h3: h3.innerHTML, ts: ts.innerHTML, an: $('v3An').textContent };
+    var L = document.createElement('div');
+    L.className = 'dkL'; L.id = 'dkL';
+    L.innerHTML = '<button type="button" class="tlink dkRr" id="dkRr">Lieber Rückruf</button>';
+    var me = document.createElement('p');
+    me.className = 'dkM'; me.id = 'dkM';
+    DK.me = me;
+    var zl = document.createElement('p');
+    zl.className = 'dkZl'; zl.id = 'dkZl'; zl.textContent = 'Zeitraum';
+    DK.L = L; DK.zl = zl;
+    L.querySelector('#dkRr').hidden = true;
+    L.querySelector('#dkRr').addEventListener('click', function () {
+      V3T.rrOffen = true;
+      $('v3Rr').hidden = false;
+      dkRrSync();
+      try { ($('v3RrTel').parentNode.hidden ? $('v3RrGo') : $('v3RrTel')).focus(); } catch (e) {}
+    });
+    $('v3An').addEventListener('click', function () { if (DK.v === 'b') $('v3T').classList.add('dkZ'); });
+  }
+  DK.v = v || '';
+  var O = DK.o, h3 = t.querySelector('.v3th3'), ts = t.querySelector('.v3ts'), an = $('v3An');
+  if (!DK.v) {
+    delete sec.dataset.dk; delete sec.dataset.dkt;
+    O.t.forEach(function (x) { t.appendChild(x); });
+    if (DK.L.parentNode) DK.L.remove();
+    if (DK.zl.parentNode) DK.zl.remove();
+    if (DK.me.parentNode) DK.me.remove();
+    h3.innerHTML = O.h3; ts.innerHTML = O.ts; ts.hidden = false; an.textContent = O.an;
+    t.classList.remove('dkVoll');
+    t.querySelector('.tag').hidden = false;
+    t.classList.remove('dkZ');
+    return;
+  }
+  sec.dataset.dk = DK.v;
+  sec.dataset.dkt = t.hidden ? '0' : '1';
+  var g = function (sel) { return t.querySelector(sel); };
+  var tag = g('.tag'), zr = g('.v3zr'), mo = $('v3Mo'), sl = $('v3Sl'), hi = $('v3Th'), rr = $('v3Rr'), ok = $('v3Ok');
+  DK.L.insertBefore(an, DK.L.firstChild);
+  var R = DK.v === 'a'
+    ? [tag, h3, ts, DK.me, sl, DK.zl, zr, mo, hi, DK.L, rr, ok]
+    : [tag, h3, ts, DK.zl, zr, mo, hi, DK.me, sl, DK.L, rr, ok];
+  R.forEach(function (x) { if (x) t.appendChild(x); });
+  an.textContent = 'Andere Zeiten';
+  tag.hidden = DK.v === 'b';
+  h3.innerHTML = DK.v === 'b' ? 'Ihr persönliches <em>Gespräch</em>' : O.h3;
+  ts.innerHTML = dkTs(DK.v);
+  ts.hidden = !ts.innerHTML;
+  DK.me.textContent = dkMeta();
+  if (DK.v === 'a') t.classList.remove('dkZ');
+  if (DK.v === 'b' && (V3T.zr !== 'tage' || V3T.saetze > 1)) t.classList.add('dkZ');
+  dkRrSync();
+}
+/* Bestätigung: eine Zeile mit der Frist */
+(function () {
+  var d0 = doneTexte;
+  doneTexte = function () {
+    var x = d0.apply(this, arguments);
+    try {
+      if (DK.v || KP_DANKE) {
+        var rr = $('rr').checked, z = { Vormittags: 'am Vormittag', Nachmittags: 'am Nachmittag' }[ans.rueckrufZeit] || '';
+        $('fin24').innerHTML = (rr ? 'Wir rufen Sie ' + (z ? z + ' ' : '') + 'kurz an. ' : '') + 'Ihre Ersteinschätzung erhalten Sie innerhalb von 24 Stunden (werktags) per E-Mail.';
+      }
+    } catch (e) {}
+    return x;
+  };
+  var z0 = v3Zeige;
+  v3Zeige = function () {
+    var x = z0.apply(this, arguments);
+    try { if (V3T.rrOffen && DK.v) $('v3Rr').hidden = false; if (DK.v) $('v3T').classList.toggle('dkVoll', V3T.saetze >= 4); dkRrSync(); } catch (e) {}
+    return x;
+  };
+  var s1 = show;
+  show = function (id) {
+    var x = s1.apply(this, arguments);
+    if (id === 'done') try { dkV(KP_DANKE); } catch (e) { try { console.error('dkV', e); } catch (x2) {} }
+    return x;
+  };
+  /* Testkopie: Umschalter Vorher / A / B (nur im Testmodus) */
+  if (KP_TESTMODUS && KP_DANKE_UMSCHALTER) {
+    var w = document.createElement('div');
+    w.id = 'dkSw';
+    w.innerHTML = '<span>Danke-Seite</span><button type="button" data-v="">Vorher</button><button type="button" data-v="a">A</button><button type="button" data-v="b">B</button>';
+    document.body.appendChild(w);
+    var mark = function () { [].forEach.call(w.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.v === (DK.o ? DK.v : KP_DANKE) ? 'true' : 'false'); }); };
+    mark();
+    w.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      KP_DANKE = b.dataset.v;
+      if (DK.o) { dkV(KP_DANKE); try { doneTexte(); } catch (x) {} }
+      mark();
+    });
+  }
+})();
 
+/* SCROLL-2026-12-12 */
+/* Nächste Frage auf derselben Seite ins Bild holen (12.12.) */
+(function () {
+  var nqT;
+  function nqFrei(q) {
+    var G = groups(q);
+    return G.length > 0 && G.every(function (g) { var v = ans[g.dataset.key]; return !(v && (!Array.isArray(v) || v.length)); });
+  }
+  d.addEventListener('click', function (e) {
+    if (!e.isTrusted) return;
+    var t = e.target.closest && e.target.closest('.tile[role=radio]');
+    if (!t || !byId[cur] || !byId[cur].contains(t)) return;
+    if (/^(intro|result|kontakt|done|fin)$/.test(cur) || pdOn(cur)) return;
+    var s = byId[cur], g = t.closest('[role=radiogroup]');
+    if (!g || g.hasAttribute('data-multi')) return;
+    /* nächste sichtbare Frage nach dieser Gruppe (eigener .q-Block mit Kacheln) */
+    var Q = [].filter.call(s.querySelectorAll('.q'), function (q) {
+      return !q.contains(g) && (g.compareDocumentPosition(q) & 4) && !q.closest('[hidden]') && q.offsetWidth && q.querySelector('[role=radiogroup],[data-multi]');
+    });
+    var q = Q[0];
+    if (!q || !nqFrei(q)) return;
+    var c0 = cur;
+    clearTimeout(nqT);
+    nqT = setTimeout(function () {
+      if (cur !== c0 || !nqFrei(q)) return;
+      var cr = s.getBoundingClientRect(), r = q.getBoundingClientRect(), P = 16;
+      if (r.top >= cr.top && r.bottom <= cr.bottom - 4) return;   /* schon ganz sichtbar */
+      var dy = Math.min(r.bottom - cr.bottom + P, r.top - cr.top - 12);
+      if (dy <= 0) return;
+      try { s.scrollTo({ top: s.scrollTop + dy, behavior: RM() ? 'auto' : 'smooth' }); } catch (x) { s.scrollTop += dy; }
+    }, RM() ? 0 : 260);
+  });
+})();
+
+
+/* TENDENZ-2026-12-12 */
+/* Tendenz-Seite übersichtlicher (12.12.): Variante „a“ oder „b“; leer = bisherige Darstellung.
+   Läuft nach v4Tendenz und ändert nur die Anzeige – V2.out und alle Ereignisse bleiben unverändert. */
+var KP_TENDENZ = 'b', KP_TENDENZ_UMSCHALTER = false;
+(function () {
+  try {
+    var m = /[?&]tendenz=(0|a|b)\b/.exec(location.search);
+    if (KP_TESTMODUS && m) KP_TENDENZ = m[1] === '0' ? '' : m[1];
+  } catch (e) {}
+})();
+var TD = { weg: null, vm: null, h: null };
+function tdV(v) {
+  var sec = byId.result, fa = $('v4Fair'), P = $('v2P'), h = $('rh'), kb = $('kpB');
+  if (!sec) return;
+  if (!TD.weg && P) { TD.weg = P.querySelector('.v2weg'); TD.vm = $('v2Vm'); }
+  /* Kennzeichen für CSS: Einträge in „Ihr Einstieg“ und Absätze in „Wie es weitergeht“ */
+  [].forEach.call(sec.querySelectorAll('.v4why li'), function (li) { var b = li.querySelector('b'); if (b) li.dataset.k = b.textContent.trim(); });
+  if (fa) [].forEach.call(fa.querySelectorAll(':scope>p'), function (p, i) { p.dataset.n = String(i + 1); });
+  if (kb && !kb.querySelector('.tdA')) { var sp = d.createElement('span'); sp.className = 'tdA'; sp.textContent = 'Ihre Angaben ansehen oder ändern'; kb.insertBefore(sp, kb.firstChild); }
+  var passt = !!(result && result.passt), w = passt ? (v || '') : '';
+  /* Zeitleiste und Vormerkung: Ursprung im Kasten „Das empfehlen wir Ihnen“, bei B in „Wie es weitergeht“ */
+  var ziel = w === 'b' && fa ? fa : P;
+  if (TD.vm && ziel && TD.vm.parentNode !== ziel) ziel.appendChild(TD.vm);
+  if (TD.weg && ziel && TD.weg.parentNode !== ziel) ziel.appendChild(TD.weg);
+  /* „Exklusivität gilt ab Ihrer Zusage.“ stand bisher im Absatz 2 von „Wie es weitergeht“, den A/B ausblenden – deshalb wieder an die Vormerkung */
+  var EX = ' Exklusivität gilt ab Ihrer Zusage.';
+  if (TD.vm) { var vt = TD.vm.textContent.replace(EX, ''); TD.vm.textContent = w ? vt + EX : vt; }
+  if (kb) kb.setAttribute('aria-label', w === 'b' ? 'Ihre Angaben ansehen oder ändern' : 'Ihre Angaben ansehen');
+  if (!w) {
+    delete sec.dataset.td; delete sec.dataset.tdap;
+    if (h && TD.h != null && h.querySelector('.tdK')) h.innerHTML = TD.h;
+    return;
+  }
+  sec.dataset.td = w;
+  /* Ansprechpartner nur dann weglassen, wenn der Markt-Kasten die Gesprächspartner je Zielgruppe zeigt */
+  var gb = [].filter.call(sec.querySelectorAll('#v2M .v4gb'), function (x) { return x.offsetParent !== null || /Gespräch mit/.test(x.textContent); });
+  sec.dataset.tdap = gb.length && gb.every(function (x) { return /Gespräch mit/.test(x.textContent); }) ? '0' : '1';
+  if (h) {
+    if (!h.querySelector('.tdK')) TD.h = h.innerHTML;   /* Überschrift, wie render() sie gesetzt hat */
+    if (w === 'b') {
+      var u = $('v4Urteil'), ut = u ? u.innerHTML : '';
+      var t0 = d.createElement('span'); t0.innerHTML = TD.h || '';
+      if (ut) h.innerHTML = '<span class="tdK">' + v2Esc(t0.textContent.replace(/\s+/g, ' ').trim()) + '</span><span class="tdU">' + ut + '</span>';
+    } else if (TD.h != null && h.querySelector('.tdK')) h.innerHTML = TD.h;
+  }
+}
+(function () {
+  var t0 = v4Tendenz;
+  v4Tendenz = function () {
+    var x = t0.apply(this, arguments);
+    try { tdV(KP_TENDENZ); } catch (e) { try { console.error('tdV', e); } catch (x2) {} }
+    return x;
+  };
+  /* Schreibmaschine beim Aufbau: tippt bei B nur das Urteil, nicht den Kicker darüber */
+  var f0 = rsFill;
+  rsFill = function () {
+    var k = $('rh') && $('rh').querySelector('.tdK'), nx = k && k.nextSibling, pa = k && k.parentNode;
+    if (k) pa.removeChild(k);
+    try { return f0.apply(this, arguments); } finally { if (k) pa.insertBefore(k, nx); }
+  };
+  if (KP_TESTMODUS && KP_TENDENZ_UMSCHALTER) {
+    var w = d.createElement('div');
+    w.id = 'tdSw';
+    w.innerHTML = '<span>Tendenz</span><button type="button" data-v="">Vorher</button><button type="button" data-v="a">A</button><button type="button" data-v="b">B</button>';
+    d.body.appendChild(w);
+    var mark = function () { [].forEach.call(w.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.v === KP_TENDENZ ? 'true' : 'false'); }); };
+    mark();
+    w.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      KP_TENDENZ = b.dataset.v;
+      tdV(KP_TENDENZ);
+      mark();
+    });
+  }
+})();
 
 })();
 </script>
@@ -7204,5 +7439,124 @@ b.addEventListener('pointerleave',function(){tx=ty=0;kick()});
 b.addEventListener('click',function(){tx=ty=0;kick()});})();
 </script>
 <script>(function(){var c=document.getElementById("card"),h=document.documentElement;if(!c)return;function u(){h.classList.toggle("kp-intro",c.classList.contains("intro-on"))}u();new MutationObserver(u).observe(c,{attributes:true,attributeFilter:["class"]})})();</script>
+
+<style>/* DANKE-2026-12-12 */
+/* Danke-Seite, Varianten A/B (nur Abschnitt data-id=done; die Seite „fin“ bleibt unverändert) */
+/* gemeinsam: gleiche Abstände, Kacheln nur Wochentag/Datum/Uhrzeit, Hinweiszeile weg, „optional“ ohne Pille */
+:root .done[data-dk] .dkw>h2~*{margin-top:16px;margin-bottom:0}
+:root .done[data-dk] .dkw>.fin24{margin-top:8px}
+:root .done[data-dk] .v3t,:root .done[data-dk] .dkw .vt{padding:16px}
+:root .done[data-dk] .v3th3{margin:0 0 6px}
+:root .done[data-dk] .v3ts{margin:0 0 10px;font-size:13.5px;line-height:1.5;color:#9fb2c8}
+:root .done[data-dk] .dkM{margin:0 0 10px;font-size:15px;line-height:1.45;font-weight:600;color:#f5f0eb}
+:root .done[data-dk] .v3t.ok>.dkM,:root .done[data-dk] .v3t.ok>.v3ts{display:none}
+:root .done[data-dk] .v3t.dkVoll .dkZl,:root .done[data-dk] .v3t.dkVoll .v3zr,:root .done[data-dk] .v3t.dkVoll .v3mo{display:none!important}
+:root .done[data-dk] .v3hi{display:none}
+:root .done[data-dk] .v3s small{display:none}
+:root .done[data-dk] .v3sl{min-height:0;gap:8px}
+:root .done[data-dk] .v3s{padding:12px 14px;gap:2px;min-height:0}
+:root .done[data-dk] .v3s b{font-size:14px}
+:root .done[data-dk] .v3s span{font-size:13px}
+:root .done[data-dk] .v3s em{font-size:18px;margin-top:4px}
+:root .done[data-dk] .v3t.ok>.dkL,:root .done[data-dk] .v3t.ok>.dkZl{display:none}
+:root .done[data-dk] .dkL{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-top:8px}
+:root .done[data-dk] .dkL .tlink{padding:10px 0 4px;margin:0}
+:root .done[data-dk] .dkL .dkRr{color:#cfdcec}
+:root .done[data-dk] .dkL .dkRr:hover{color:#f5f0eb}
+:root .done[data-dk] .dkZl{margin:12px 0 6px;font-size:12.5px;color:#8ea3bd}
+:root .done[data-dk] .v3zr .v3c,:root .done[data-dk] .v3mo .v3c{min-height:32px;padding:4px 10px;font-size:12.5px}
+:root .done[data-dk] .v3rr{margin-top:8px}
+:root .done[data-dk] .v3rrg{flex:0 0 auto;height:42px;min-height:42px}   /* war in der Spalte auf ~20 px gestaucht */
+:root .done[data-dk] .vtg{border:0;border-radius:0;padding:0;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;color:#8ea3bd}
+/* Gesprächsblock sichtbar: die Vertiefung tritt zurück (Glas statt orangem Rahmen, Zweitknopf) */
+:root .done[data-dkt="1"] .vt{background:var(--gk-bg);border-color:transparent;box-shadow:var(--gk-sch)}
+:root .done[data-dkt="1"] #vtJa{background:transparent;color:#f5f0eb;box-shadow:inset 0 0 0 1px rgba(245,240,235,.28)}
+:root .done[data-dkt="1"] #vtJa::before{display:none}
+:root .done[data-dkt="1"] #vtJa:hover{box-shadow:inset 0 0 0 1px #ff6b00}
+:root .done[data-dkt="1"] #v4Fin{display:none}
+@media (max-width:600px){
+  :root .done[data-dk] .dkw>h2~*{margin-top:14px}
+  :root .done[data-dk] .dkw>.fin24{margin-top:8px}
+  :root .done[data-dk] .v3t,:root .done[data-dk] .dkw .vt{padding:14px}
+  :root .done[data-dk] .v3s{flex-direction:row;align-items:baseline;flex-wrap:nowrap;gap:8px;padding:12px 14px}
+  :root .done[data-dk] .v3s em{margin:0 0 0 auto;font-size:16px}
+  :root .done[data-dk] .vtb .btn{flex:1 1 auto}
+  :root .done[data-dk] .v3s b,:root .done[data-dk] .v3s span,:root .done[data-dk] .v3s em{white-space:nowrap}
+}
+@media (max-width:380px){
+  :root .done[data-dk] .v3s{gap:6px;padding:12px}
+  :root .done[data-dk] .v3s b{font-size:13.5px}
+  :root .done[data-dk] .v3s span{font-size:12.5px}
+  :root .done[data-dk] .v3s em{font-size:15px}
+}
+/* A: Kopf wie bisher (mittig), Zeitraum als ruhiger Filter unter den Vorschlägen */
+:root .done[data-dk=a] .dkw .fin24{max-width:400px}
+/* B: alles linksbündig, kleines Logo, Zeitraum erst über „Andere Zeiten“, ohne Zusatzkasten PDF */
+:root .done[data-dk=b] .dkw{text-align:left}
+:root .done[data-dk=b] .dkl{justify-content:flex-start;margin:0 0 18px;height:44px}
+:root .done[data-dk=b] .dkl .finL{width:107px;height:44px}
+:root .done[data-dk=b] .dkw h2{text-align:left}
+:root .done[data-dk=b] .dkw .fin24{text-align:left;margin-left:0;margin-right:0;max-width:none}
+:root .done[data-dk=b] .v3t:not(.dkZ) .dkZl,:root .done[data-dk=b] .v3t:not(.dkZ) .v3zr,:root .done[data-dk=b] .v3t:not(.dkZ) .v3mo{display:none!important}
+:root .done[data-dk=b] .v3t .dkZl{margin-top:0}
+:root .done[data-dk=b] .v3t .v3mo{margin:6px 0 0}
+:root .done[data-dk=b] .v3t.dkZ .dkM{margin-top:12px}
+:root .done[data-dk=b] .v3t.ok>.v3th3{display:block}
+:root .done[data-dk=b][data-dkt="1"] .pdf{display:none}
+:root .done[data-dk=b] .vth{display:none}
+:root .done[data-dk=b] .vts{margin-top:6px!important}
+:root .done[data-dk=b] .dkw .nexts{gap:8px}
+@media (min-width:601px){:root .done[data-dk=b] .dkw{padding-top:0}}
+@media (max-width:600px){:root .done[data-dk=b] .dkl{margin-bottom:14px}:root .done[data-dk=b] .dkw{padding-top:6px}}
+#dkSw{position:fixed;right:8px;bottom:8px;z-index:99;display:flex;gap:4px;align-items:center;padding:4px 6px;border-radius:6px;background:#ff6b00;color:#0B1521;font:600 11px/1.2 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#dkSw button{font:inherit;border:0;border-radius:4px;padding:3px 7px;background:#f5f0eb;color:#0B1521;cursor:pointer}
+#dkSw button[aria-pressed=true]{background:#0B1521;color:#f5f0eb}
+</style>
+
+<style>/* TENDENZ-2026-12-12 */
+/* Tendenz-Seite, Varianten A/B – nur im Schritt result (data-td an der Section) */
+/* A und B: Wiederholungen und allgemeine Sätze aus */
+:root [data-id=result][data-td] .v4why li[data-k=Qualität],
+:root [data-id=result][data-td] .v4why li[data-k=Abgestimmt],
+:root [data-id=result][data-td] #v2Bx .v4vk,
+:root [data-id=result][data-td] #v4Fair p[data-n="2"]{display:none}
+/* B: Kopf mit Urteil */
+:root [data-id=result][data-td=b] #rh .tdK{display:block;margin:0 0 6px;font-size:12.5px;line-height:1.4;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#ff6b00}
+:root [data-id=result][data-td=b] #rh .tdU em{font-style:normal;color:#ff6b00}
+:root [data-id=result][data-td=b] #v4Urteil{display:none}
+:root [data-id=result][data-td=b] #v2M .v4gr{margin-top:6px}
+/* B: Einstieg und Gespräche knapp */
+:root [data-id=result][data-td=b] .v4why li[data-k="Ihr Vorteil"]{display:none}
+:root [data-id=result][data-td=b][data-tdap="0"] .v4why li[data-k=Ansprechpartner]{display:none}
+:root [data-id=result][data-td=b] #v2Bx>span:not(.v2bl){display:none}
+:root [data-id=result][data-td=b] #v2Bx .v2bl{display:block;margin-top:0}
+:root [data-id=result][data-td=b] #v2Bx{margin-top:12px}
+/* B: Empfehlungen und Dokument als ein Block, Dokument ohne zweite Liste */
+:root [data-id=result][data-td=b] #v3D .v4il{display:none}
+:root [data-id=result][data-td=b] #v3D .v4lf{display:block;margin-top:4px}
+:root [data-id=result][data-td=b] #v3D .v4iz{display:block;margin-top:10px}
+:root [data-id=result][data-td=b] .v2r .v2p{display:block}
+@media (min-width:601px){
+  :root [data-id=result][data-td=b] .v2r .v2p{grid-column:auto}
+  :root [data-id=result][data-td=b] .v2r #v3D{grid-column:auto}
+  :root [data-id=result][data-td=b] .v2r #v3D .v3dw{flex-direction:column;align-items:flex-start;gap:12px}
+  :root [data-id=result][data-td=b] .v2r #v3D .v4fan{--s:.24}
+}
+/* B: Wie es weitergeht – Zeitleiste und Vormerkung am Ende */
+:root [data-id=result][data-td=b] #v4Fair .v2weg{margin:14px 0 4px}
+:root [data-id=result][data-td=b] #v4Fair .v2vm{margin:12px 0 0}
+:root [data-id=result][data-td=b] #v4Fair p[data-n="1"]{margin-bottom:8px}
+/* B: Ihre Angaben als Textzeile */
+:root [data-id=result][data-td=b] #angC{background:none;border:0;box-shadow:none;padding:4px 0 0;min-height:0;display:flex;justify-content:flex-start}
+:root [data-id=result][data-td=b] #angC>.tag{display:none}
+:root [data-id=result][data-td=b] #angC>.angp{font-size:0;line-height:0;margin:0;display:block;color:transparent}
+:root [data-id=result][data-td=b] #angC #kpB{position:static;width:auto;height:auto;border:0;border-radius:0;background:none;padding:6px 0;display:inline-flex;align-items:center;gap:6px;color:#ff6b00;font-size:14px;line-height:1.4;font-weight:650;box-shadow:none;cursor:pointer}
+:root [data-id=result][data-td=b] #angC #kpB:hover .tdA{text-decoration:underline;text-underline-offset:4px}
+:root [data-id=result][data-td=b] #angC #kpB svg{width:14px;height:14px}
+:root [data-id=result]:not([data-td=b]) #kpB .tdA{display:none}
+#tdSw{position:fixed;left:8px;bottom:8px;z-index:99;display:flex;gap:4px;align-items:center;padding:4px 6px;border-radius:6px;background:#ff6b00;color:#0B1521;font:600 11px/1.2 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#tdSw button{font:inherit;border:0;border-radius:4px;padding:3px 7px;background:#f5f0eb;color:#0B1521;cursor:pointer}
+#tdSw button[aria-pressed=true]{background:#0B1521;color:#f5f0eb}
+</style>
 </body>
 </html>
