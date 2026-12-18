@@ -1368,7 +1368,7 @@ button,input,select,textarea{font-family:inherit;font-stretch:inherit}
 .v2pl li{position:relative;padding-left:18px;font-size:13px;line-height:1.45;color:#cfdcec}
 .v2pl li::before{content:"";position:absolute;left:0;top:4px;width:10px;height:11px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border:0;background:linear-gradient(180deg,#ffb07a 0,#ff7a1a 18%,#ff6b00 60%,#d65600 100%)}
 .v2pl b{color:#f5f0eb}
-.v2vm{margin:12px 0 0;padding:9px 12px;border-radius:10px;border:1px dashed rgba(255,107,0,.45);font-size:12.5px;line-height:1.45;color:#e9e2da}
+.v2vm{margin:12px 0 0;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,107,0,.3);font-size:12.5px;line-height:1.45;color:#e9e2da}
 .v2weg{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;counter-reset:none}
 .v2weg li{position:relative;padding:12px 4px 0 0;border-top:2px solid #24344a;font-size:11.5px;line-height:1.35;color:#8ea3bd;min-width:0}
 .v2weg li::before{content:"";position:absolute;left:0;top:-7px;width:11px;height:12.4px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#24344a}
@@ -1693,7 +1693,7 @@ button,input,select,textarea{font-family:inherit;font-stretch:inherit}
 @media (prefers-reduced-motion:reduce){.v4fan .v4pw{transition:none}}
 /* Hinweis auf angenommene Antwort */
 .v4ann{display:flex;flex-direction:column;gap:6px;margin:12px 0 0;font-size:13px;line-height:1.45;color:var(--m)}
-.v4ann span{display:block;padding:9px 12px;border:1px dashed rgba(138,166,204,.28);border-radius:10px;background:rgba(16,26,38,.6)}
+.v4ann span{display:block;padding:9px 12px;border:1px solid rgba(138,166,204,.18);border-radius:10px;background:rgba(16,26,38,.6)}
 .v4chg{background:none;border:0;padding:0;margin-left:4px;color:var(--o);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .v4sp2{margin-bottom:12px}
 @media (max-width:600px){.v3db .v3dw{flex-direction:column;align-items:flex-start;gap:12px}}
@@ -1923,11 +1923,11 @@ button,input,select,textarea{font-family:inherit;font-stretch:inherit}
  <form class="stage" id="f" novalidate method="post" action="#" autocomplete="on" name="kp-anfrage">
   <section class="step intro act" data-id="intro" aria-labelledby="h-intro">
 <div class="itx" id="itx"><span class="tag">Ersteinschätzung anfordern</span>
-<h2 id="h-intro">Drei Minuten Ihrer Zeit – für einen <em>stetigen Strom an Neukunden</em>.</h2>
+<h2 id="h-intro">Eine Minute Ihrer Zeit – für einen <em>stetigen Strom an Neukunden</em>.</h2>
 <p class="ip">Wir arbeiten exklusiv. Deshalb prüfen wir jede Anfrage gründlich.</p>
-<ul class="ili"><li><b>In 3 Minuten:</b> <span>eine erste Tendenz zu Ihrem Potenzial</span></li><li><b>Innerhalb von 24 h:</b> <span>konkrete Zahlen, Timeline und Strategie</span></li></ul></div>
+<ul class="ili"><li><b>In 1 Minute:</b> <span>Ihr Markt in Zahlen – und Ihre Anfrage ist gestellt</span></li><li><b>Innerhalb von 24 Stunden (werktags):</b> <span>konkrete Zahlen, Timeline und Strategie</span></li></ul></div>
 <button type="button" class="ctaz" id="start"><span class="pill kp-cta a"><span>Ersteinschätzung starten</span><span class="kp-hex" aria-hidden="true"><svg class="h" viewBox="0 0 48 48"><path d="M24 2.5 42.6 13.25v21.5L24 45.5 5.4 34.75v-21.5Z" fill="var(--hex)" stroke="var(--hex)" stroke-width="3" stroke-linejoin="round"/></svg><svg class="kp-arrow" viewBox="0 0 20 20" fill="none" stroke="var(--arrow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7.5 6H14v6.5"/></svg></span></span></button>
-<p class="ism">ca. 3 Minuten · unverbindlich · Antwort innerhalb von 24 h</p>
+<p class="ism">ca. 1 Minute · unverbindlich · Antwort innerhalb von 24 Stunden (werktags)</p>
 <div class="wb" id="wb" hidden role="region" aria-label="Gespeicherter Fortschritt"><p id="wbT">Willkommen zurück – Ihre Angaben sind noch da.</p><div class="wbb"><button type="button" class="wbj" id="wbJa">Weitermachen</button><button type="button" class="tlink wbn" id="wbNeu">Neu starten</button></div></div>
 </section>
 <section class="step" data-id="typ" aria-labelledby="h-typ">
@@ -2029,7 +2029,7 @@ button,input,select,textarea{font-family:inherit;font-stretch:inherit}
 </section>
 <section class="step" data-id="start" aria-labelledby="h-start">
 <h2 id="h-start">Wenn wir übernehmen: Ab wann sollen die ersten <em>Termine</em> in Ihrem Kalender stehen?</h2><p class="sub">Ein grober Zeitpunkt genügt.</p>
-<div class="tiles c1" data-key="wunschstart" role="radiogroup" aria-labelledby="h-start"><button type="button" class="tile" data-v="So bald wie möglich"><span>So bald wie möglich<small>Am liebsten direkt</small></span></button><button type="button" class="tile" data-v="In den nächsten 1–2 Monaten"><span>In den nächsten 1–2 Monaten</span></button><button type="button" class="tile" data-v="In 3–6 Monaten"><span>In 3–6 Monaten</span></button><button type="button" class="tile" data-v="Noch offen"><span>Noch offen<small>Erst einmal sehen, was möglich ist</small></span></button></div>
+<div class="tiles c1" data-key="wunschstart" role="radiogroup" aria-labelledby="h-start"><button type="button" class="tile" data-v="So bald wie möglich"><span>So bald wie möglich<small>Am liebsten direkt</small></span></button><button type="button" class="tile" data-v="In den nächsten 1–2 Monaten"><span>In den nächsten 1–2 Monaten</span></button><button type="button" class="tile" data-v="In 3–6 Monaten"><span>In 3–6 Monaten</span></button><button type="button" class="tile" data-v="Noch offen"><span>Noch offen<small>Wir zeigen Ihnen, was möglich ist</small></span></button></div>
 </section>
 
 <section class="step" data-id="ziele" aria-labelledby="h-ziele">
@@ -2104,7 +2104,7 @@ button,input,select,textarea{font-family:inherit;font-stretch:inherit}
 <div class="box sq ang" id="angC"><span class="tag">Ihre Angaben</span><p>Alles auf einen Blick – und mit einem Klick änderbar.</p><button type="button" class="tlink" id="kpB">Ihre Angaben ansehen</button></div>
 <p class="lockline note sq"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><rect x="1" y="7" width="12" height="8" rx="2" fill="#ff6b00"/><path d="M4 7V5a3 3 0 016 0v2" stroke="#ff6b00" stroke-width="2" fill="none"/></svg>Diese Inhalte erhalten Sie in Ihrer unverbindlichen Ersteinschätzung – intern geprüft, innerhalb von 24 Stunden (werktags).</p>
 <div class="ov vko" id="kpOv" hidden role="dialog" aria-modal="true" aria-labelledby="kpH"><div class="vk"><button type="button" class="ovx" data-close aria-label="Schließen">✕</button><div class="vkh"><img class="vkl" id="vkL" alt="Kreitmayr &amp; Partners"><h3 id="kpH">Ihre Angaben</h3></div><dl class="kpd" id="kpDl"></dl><button type="button" class="kpE" id="kpE" aria-expanded="false" aria-controls="kpDl">Angaben ändern</button></div></div>
-<div class="nf"><p id="nfT"></p><div id="v2Alt" hidden><p>Gern sehen wir uns mit Ihnen auch andere Wege an – etwa eine regionale digitale Kampagne oder ein Vertriebssystem für Ihr eigenes Team.</p></div><p>Fordern Sie Ihre Ersteinschätzung an – wir sehen uns Ihre Situation persönlich an und melden uns innerhalb von 24 Stunden (werktags).</p></div>
+<div class="nf"><p id="nfT"></p><div id="v2Alt" hidden><p>Gern sehen wir uns mit Ihnen auch andere Wege an – etwa eine regionale digitale Kampagne oder ein Vertriebssystem für Ihr eigenes Team.</p></div><p>Ihre Anfrage ist bei uns – wir sehen uns Ihre Situation persönlich an und melden uns innerhalb von 24 Stunden (werktags).</p></div>
 </section>
 <section class="step" data-id="nudge" aria-labelledby="h-nudge">
 <h2 id="h-nudge">Noch <em>präziser</em> werden?</h2>
@@ -2134,7 +2134,16 @@ button,input,select,textarea{font-family:inherit;font-stretch:inherit}
    <ul class="obj" aria-label="Gut zu wissen"><li><b>Ein Klick, klare Antwort:</b> Sie erfahren, ob und wie es für beide Seiten passt.</li><li><b>Nur qualifizierte Termine:</b> Jeder Termin hat die Vorqualifikation bestanden – die Kriterien legen wir mit Ihnen fest.</li><li><b>Wenig Aufwand:</b> Wir erstellen, Sie geben frei.</li><li><b>Exklusiv:</b> Ihr Zielgebiet ist ab Ihrer Anfrage vorgemerkt; Exklusivität gilt ab Ihrer Zusage.</li></ul>
    <div class="msg" id="msg" role="alert"></div>
   </section>
-  <section class="step done" data-id="done" aria-labelledby="h12" tabindex="-1">
+  <section class="step mwg" data-id="genauer" aria-labelledby="h-gen">
+<h2 id="h-gen">Ihre Anfrage ist <em>eingegangen</em>.</h2>
+<p class="sub">Ihre Ersteinschätzung erhalten Sie innerhalb von 24 Stunden (werktags) per E-Mail.</p>
+<div class="vt mwv">
+<p class="vtt"><b>Ersteinschätzung genauer machen</b><span class="mwo">optional · ca. 2–3 Minuten</span></p>
+<p class="vts">Ein paar weitere Fragen zu Ihrem Angebot, Ihrem Auftragswert und Ihren Terminen. Jede Antwort macht Ihre Ersteinschätzung genauer – am Ende sehen Sie Ihre erste Tendenz.</p>
+<div class="vtb"><button type="button" class="btn next" id="mwJa">Weiter</button><button type="button" class="tlink vtn" id="mwNein">Nein, danke</button></div>
+</div>
+</section>
+<section class="step done" data-id="done" aria-labelledby="h12" tabindex="-1">
    <div class="dkw">
    <div class="dkl"><img class="finL" alt="Kreitmayr &amp; Partners" width="168" height="69" decoding="sync"></div>
    <h2 id="h12">Vielen Dank – Ihre Anfrage ist <em class="nw">bei uns</em>.</h2>
@@ -2177,6 +2186,7 @@ button,input,select,textarea{font-family:inherit;font-stretch:inherit}
  <div class="foot" id="foot">
   <button type="button" class="btn back" id="back" aria-label="Zurück" hidden>← Zurück</button>
   <button type="button" class="btn next" id="next" aria-disabled="true">Weiter</button>
+  <p class="mwz" id="mwZ" hidden>Ihre Ersteinschätzung erhalten Sie innerhalb von 24 Stunden (werktags) – auch wenn Sie hier aufhören.</p>
  </div>
 </main>
 </div>
@@ -2859,9 +2869,9 @@ var RET=null,prev=null,ans={},txt={},cur='intro',busy=false,timer=null,reqId='',
 /* v8 Analyse (GA4 über die Wix-Seite): Ereignisse gehen NUR raus, nachdem die Seite per {type:'kp-consent',analytics:true}
    die Analyse-Einwilligung gemeldet hat. Ohne Einwilligung: nichts. Keine personenbezogenen Daten, nur Schritt-Namen und Zeiten. */
 var AN={ok:false,t0:Date.now(),ts:0,step:null,gone:false,ga:false}; var KP_GA='G-2XX7LDN7EG',KP_CLARITY='zldf6wg9zj',KP_EVN={step_view:'formular_schritt',step_time:'formular_schritt_dauer',abandon:'formular_abbruch',submit:'generate_lead',search_noresult:'formular_suche_ohne_treffer',vertiefung:'formular_vertiefung',vertiefung_nein:'formular_vertiefung_nein',feedback:'formular_feedback'}; (function(){try{var m=document.cookie.match(/(?:^|; )kp_zst=([^;]*)/);if(!m)return;var z=JSON.parse(decodeURIComponent(m[1]));if(!z||z.s!==1||!z.d)return;var d=document,h=d.head,sc=function(u){var s=d.createElement('script');s.async=true;s.src=u;h.appendChild(s)};if(z.d.indexOf('ga4')>=0&&KP_GA){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());gtag('config',KP_GA,{cookie_domain:'kreitmayr-and-partners.com'});sc('https://www.googletagmanager.com/gtag/js?id='+KP_GA);AN.ok=true;AN.ga=true}if(z.d.indexOf('clarity')>=0&&KP_CLARITY){window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};sc('https://www.clarity.ms/tag/'+KP_CLARITY);window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'})}}catch(e){}})(); function ev(n,p){if(!AN.ok)return;if(AN.ga){var q={};for(var k in (p||{}))if(k!=='q')q[k]=p[k];if(n==='abandon'||n==='step_time')q.transport_type='beacon';try{gtag('event',KP_EVN[n]||('formular_'+n),q);if(n==='submit')gtag('event','ersteinschaetzung_gesendet',q)}catch(e){}return}try{window.parent.postMessage({type:'kp-ev',ev:n,p:p||{}},'*')}catch(e){}}
-function evStep(id){var now=Date.now();if(AN.step&&AN.step!==id)ev('step_time',{step:AN.step,sek:Math.round((now-AN.ts)/1000)});AN.step=id;AN.ts=now;ev('step_view',{step:id,idx:flow().indexOf(id)})}
+function evStep(id){var now=Date.now();if(AN.step&&AN.step!==id)ev('step_time',mwP(AN.step,{step:AN.step,sek:Math.round((now-AN.ts)/1000)}));AN.step=id;AN.ts=now;ev('step_view',mwP(id,{step:id,idx:flow().indexOf(id)}))}
 addEventListener('message',function(e){var m=e.data;if(m&&m.type==='kp-consent'){var was=AN.ok;AN.ok=m.analytics===true;if(AN.ok&&!was&&cur!=='intro')evStep(cur)}});
-function abandon(){if(done||AN.gone||cur==='intro')return;AN.gone=true;ev('abandon',{step:cur,sek:Math.round((Date.now()-AN.t0)/1000)})}
+function abandon(){if(cur==='intro'||cur==='done'||cur==='fin'||AN.gone===cur)return;AN.gone=cur;ev('abandon',mwP(cur,{step:cur,sek:Math.round((Date.now()-AN.t0)/1000)}))}   // MITTELWEG: je Schritt einmal, auch im optionalen Teil
 addEventListener('pagehide',abandon);d.addEventListener('visibilitychange',function(){if(d.hidden)abandon();});
 try{window.parent.postMessage({type:'kp-ready'},'*')}catch(e){}
 var SUB=function(){return innerWidth<600?'Ersteinschätzung anfordern':'Ersteinschätzung anfordern – unverbindlich'};
@@ -2874,23 +2884,21 @@ var ENS=['angebot2','d1','d2b','d3','d3b','d3c','d3n','schaerfen'];function isEn
 function nachB(id){var f=flow();return f[f.indexOf(id)+1]}
 function b2cSync(){var BL=[].concat(ans.b2cLeistung||[]);if(isB2C()&&BL.length)ans.b2cArbeit=BL.length===1&&BL[0]==='Neukundengewinnung'?'Kaltakquise Privatpersonen':'Bestehende Listen';else delete ans.b2cArbeit}
 function isB2C(){return ans.kunden==='Überwiegend B2C'}   // v15
-function flow(){var f=['intro','typ','branche'];if(fkIds().length>1)f.push('fokus');f.push('region');   // v6: Region zuerst, dann Branche; Angebot-Freitext und Detailfragen erst nach dem Absenden
- var la=laender();if(has('region','Andere Region'))f.push('regionAndere');else if(!has('region','Gesamter DACH-Raum')){if(la.length===1){f.push('regionDetail');if(ans.regionUmfang==='Auswahl')f.push('teilregion')}}   // v9.5: kein Schritt „Wo sollen wir zuerst starten“
- if(v4Wen())f.push('segmente');f.push('zielgruppe');if(ans.kunden==='Überwiegend B2C')f.push('b2c');else if(!has('region','Andere Region'))f.push('markt');f.push('auftragswert');
- var aus=!!K.grund(ans);if(!aus)f.push('uebergabe','warum','start');   // v6: Ausschluss → verkürzte Strecke   // Ausschluss: kein Zwischenschritt, keine Option „genauer werden“ – angezeigt wird erst bei der Tendenz
- f=f.concat(['result','kontakt','done']);
- // v6: Vertiefung nach dem Absenden (optional) – jede Antwort geht als Ergänzung zum Lead
- if(done&&ans.vertiefen&&!aus){f.push('angebot2','schaerfen','fin')}
- return f}
+function flow(){var f=['intro','branche'];if(fkIds().length>1)f.push('fokus');f.push('region');   // MITTELWEG: Kurzteil (Branche, Region, Zielgruppe, Markt) -> Kontakt -> optional
+  var la=laender();if(has('region','Andere Region'))f.push('regionAndere');else if(!has('region','Gesamter DACH-Raum')){if(la.length===1){f.push('regionDetail');if(ans.regionUmfang==='Auswahl')f.push('teilregion')}}
+  f.push('zielgruppe');if(ans.kunden==='Überwiegend B2C')f.push('b2c');else if(!has('region','Andere Region'))f.push('markt');
+  f.push('kontakt','genauer','typ');if(v4Wen())f.push('segmente');f.push('auftragswert');
+  var aus=!!K.grund(ans);if(!aus)f.push('uebergabe','warum','start');   // Ausschluss: verkürzte Strecke wie bisher
+  f.push('angebot2','schaerfen','result','done');
+  return f}
 function hexPts(cx,cy,r){var p=[];for(var i=0;i<6;i++){var a=Math.PI/180*(60*i-30);p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return p.join(' ')}
 /* Fortschritts-Wabe */
 var comb=$('comb'),order=['typ','branche','region','segmente','zielgruppe','markt','auftragswert','uebergabe','warum','start','kontakt'],cp={},R=10,dx=(R-1)*Math.sqrt(3)+3.8;
 comb.setAttribute('viewBox','0 0 160 44');
 /* v14: Fortschritts-Waben als Gruppen (Sechseck + Haken + Ziel-Markierung), Position je Pfad: Hauptpfad … Tendenz (Ziel) · nach der Tendenz eine Wabe · Detailpfad: Tendenz + Detailschritte + finale Tendenz (Ziel) */
-var CI=['branche','region','zielgruppe','auftragswert','uebergabe','warum','start','result','angebot2','schaerfen','fin'],CG={},CM='main',CMT=[];
+var CI=['branche','region','zielgruppe','markt','kontakt','auftragswert','uebergabe','warum','start','result','angebot2','schaerfen','fin'],CG={},CM='main',CMT=[];
 CI.forEach(function(id){var g=d.createElementNS(NS,'g');g.setAttribute('class','cg');g.innerHTML='<polygon points="'+hexPts(0,12,R-1)+'"/><path class="ck" d="M-4.1 12.2l2.7 2.7 5.4-5.6"/><circle class="gm" cx="0" cy="12" r="3.3"/><circle class="gm gd" cx="0" cy="12" r="1"/>';g.style.opacity=0;comb.appendChild(g);CG[id]=g;cp[id]=g.firstChild});
-function combIds(){var f=flow();if(isEn(cur)||cur==='fin'||TZ2&&cur==='result')return ['result'].concat(['angebot2','schaerfen'].filter(function(x){return f.indexOf(x)>-1}),['fin']);
- if(CM==='one')return ['result'];return ['branche','region','zielgruppe','auftragswert','uebergabe','warum','start'].filter(function(x){return f.indexOf(x)>-1}).concat(['result'])}
+function combIds(){var f=flow();if(done)return [];return ['branche','region','zielgruppe','markt','kontakt'].filter(function(x){return f.indexOf(x)>-1})}   // MITTELWEG: bis zum Kontakt nur der Kurzteil
 function combX(k,n){return 160-11-(n-1-k)*dx}
 function combLay(){var L=combIds(),n=L.length;CI.forEach(function(id){var g=CG[id],k=L.indexOf(id);if(k<0){g.style.opacity=0;return}g.style.opacity='';g.style.transform='translate('+combX(k,n).toFixed(1)+'px,0)';g.classList.toggle('goal',k===n-1)})}
 /* v14 (12): während die Tendenz lädt, führen sich die Waben von links nach rechts zusammen – am Ende bleibt eine (die Tendenz) */
@@ -3024,17 +3032,17 @@ function ui(){b2cSync();
  var SUBS=['fokus','b2c','regionDetail','teilregion','regionAndere','markt','segmente'],SUBP={regionDetail:'region',teilregion:'region',regionAndere:'region',markt:'zielgruppe',segmente:'zielgruppe',fokus:'branche',b2c:'zielgruppe'},steps=f.filter(function(x){return (order.indexOf(x)>-1||byId[x].dataset.parent)&&!isEn(x)&&x!=='kontakt'&&x!=='ladeB'&&SUBS.indexOf(x)<0}),n=steps.indexOf(SUBP[cur]||(SUBS.indexOf(cur)>-1?parentOf(cur):cur))+1;   // v15 P8: Fokus-Frage gehört zu Schritt Branche, Privatkunden-Frage zu Schritt Zielgruppe (kein eigener Zähler)if(!n)n=steps.filter(function(x){return f.indexOf(x)<i}).length+1;   // v9.4: Zwischenfrage zeigt keine „Schritt 0“
  var TOTn=steps.length+1,pk=parentOf(cur);if(TOT.k===pk&&TOT.n>TOTn)TOTn=TOT.n;TOT.k=pk;TOT.n=TOTn;   // v17: verkürzt eine Antwort den Pfad (Ausschluss), sinkt die Gesamtzahl erst beim nächsten Schritt – Unterfragen (Fokus, Privatkunden) zeigen dieselbe Zahl wie ihr Schritt
  $('stepno').textContent=TZ2&&cur==='result'?'Ihre neue Tendenz':cur==='intro'?'In 3 Minuten zur Tendenz':cur==='ladeB'?'Einen Moment …':cur==='done'||cur==='fin'?'Gesendet':cur==='result'?'Schritt '+(steps.length+1)+' von '+(steps.length+1)+' · Ihre Tendenz':cur==='kontakt'?'Letzter Schritt · Ihre Ersteinschätzung':cur==='nudge'?'Optional':isEn(cur)?'Optional · Schritt '+(f.filter(isEn).indexOf(cur)+1)+' von '+f.filter(isEn).length:'Schritt '+n+' von '+TOTn+(typeof V4THEMA!=='undefined'&&V4THEMA&&V4THEMA[cur]?' · '+V4THEMA[cur]:'');   // v14: „Schritt X von Y“ je Pfad
- $('back').hidden=i===0||TZ2&&cur==='result'||cur==='done'||cur==='fin'||cur==='ladeB'||cur==='angebot2';
+ $('back').hidden=i===0||TZ2&&cur==='result'||cur==='done'||cur==='fin'||cur==='ladeB'||mwBackHide();
  if(cur==='angebot2')a2Hint();
- var uk=cur+'|'+(PD[cur]||0);if(uk!==UK){UK=uk;UV=valid()}var b=$('next'),hid=soloU(curU())&&!UV||cur==='nudge'||cur==='intro'||cur==='done'||cur==='fin'||cur==='ladeB'||cur==='result'&&RS.on,nt=!hid&&b.style.visibility==='hidden';   // v9.5: erscheint der Button neu, dann ohne Farbübergang
+ var uk=cur+'|'+(PD[cur]||0);if(uk!==UK){UK=uk;UV=valid()}var b=$('next'),hid=soloU(curU())&&!UV||cur==='nudge'||cur==='genauer'||cur==='intro'||cur==='done'||cur==='fin'||cur==='ladeB'||cur==='result'&&RS.on,nt=!hid&&b.style.visibility==='hidden';   // v9.5: erscheint der Button neu, dann ohne Farbübergang
  if(nt){b.classList.add('nt');requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.remove('nt')})})}b.setAttribute('aria-disabled',valid()?'false':'true');
  if(!busy)b.textContent=cur==='kontakt'?SUB():cur==='result'?(TZ2?'Weiter':'Ersteinschätzung anfordern'):cur==='d3n'?'Weiter zur Übersicht':pdLast()&&(f[i+1]==='result'||RET&&!(f[i+1]&&byId[f[i+1]].dataset.parent===RET))&&cur!=='result'?(RET?'Neu auswerten':'Auswerten'):'Weiter';
  $('next').style.visibility=hid?'hidden':'visible';b.classList.toggle('nh',hid);$('next').classList.toggle('pls',cur==='result'&&!RS.on&&!!result&&result.passt&&!RM());
  kmSync();
- $('foot').style.visibility=cur==='intro'||cur==='done'||cur==='fin'||cur==='ladeB'?'hidden':'visible';footSync(hid);
+ $('foot').style.visibility=cur==='intro'||cur==='genauer'||cur==='done'||cur==='fin'||cur==='ladeB'?'hidden':'visible';footSync(hid);
 }
 function footSyncSpaeter(){if(footSyncSpaeter.p)return;footSyncSpaeter.p=1;requestAnimationFrame(function(){footSyncSpaeter.p=0;footSync()})}
-function footSync(){var nb=$('next'),hid=nb.style.visibility==='hidden'||nb.classList.contains('nh');var fh=$('foot').offsetHeight;if(fh&&!card.classList.contains('nofs')){var fv=(fh+14)+'px';if(card.style.getPropertyValue('--fh')!==fv)card.style.setProperty('--fh',fv)}var bk=$('back'),bh=bk.hidden||getComputedStyle(bk).display==='none'||bk.style.visibility==='hidden',noF=cur==='intro'||cur==='done'||cur==='fin'||cur==='ladeB';card.classList.toggle('nof',noF||hid&&bh);card.classList.toggle('nofs',!noF&&hid&&!bh);var st=byId[cur];if(st){var pb=noF||hid&&bh?'':hid?'46px':(fh+14)+'px';var sp=pb||'0px';if(st.style.getPropertyValue('--sp')!==sp){st.style.setProperty('--sp',sp);st.style.paddingBottom=pb?'0px':''}}}   // v18 Etappe 1: Abstand als Abstandhalter (::after) statt padding-bottom – iOS-Safari ignoriert padding-bottom in Flex-Scrollbereichen, nach dem Loslassen (Gummiband) rutschte das letzte Element unter die Leiste   // v18: Abstand nur am aktiven Schritt – der ausblendende behält seinen, kein Layout-Sprung   // v18 A: ohne Weiter-Button keine Leiste, Scrollbereich nutzt volle Höhe
+function footSync(){var nb=$('next'),hid=nb.style.visibility==='hidden'||nb.classList.contains('nh');var fh=$('foot').offsetHeight;if(fh&&!card.classList.contains('nofs')){var fv=(fh+14)+'px';if(card.style.getPropertyValue('--fh')!==fv)card.style.setProperty('--fh',fv)}var bk=$('back'),bh=bk.hidden||getComputedStyle(bk).display==='none'||bk.style.visibility==='hidden',noF=cur==='intro'||cur==='genauer'||cur==='done'||cur==='fin'||cur==='ladeB';card.classList.toggle('nof',noF||hid&&bh);card.classList.toggle('nofs',!noF&&hid&&!bh);var st=byId[cur];if(st){var pb=noF||hid&&bh?'':hid?'46px':(fh+14)+'px';var sp=pb||'0px';if(st.style.getPropertyValue('--sp')!==sp){st.style.setProperty('--sp',sp);st.style.paddingBottom=pb?'0px':''}}}   // v18 Etappe 1: Abstand als Abstandhalter (::after) statt padding-bottom – iOS-Safari ignoriert padding-bottom in Flex-Scrollbereichen, nach dem Loslassen (Gummiband) rutschte das letzte Element unter die Leiste   // v18: Abstand nur am aktiven Schritt – der ausblendende behält seinen, kein Layout-Sprung   // v18 A: ohne Weiter-Button keine Leiste, Scrollbereich nutzt volle Höhe
 /* Rückfragen zeigen nur gewählte Optionen; Überschriften nennen das Angebot, solange sie kurz genug bleiben */
 function only(key,src,keep){var g=d.querySelector('[data-key="'+key+'"]'),vals=ans[src]||[],first=null;
  [].forEach.call(g.children,function(t){var on=vals.indexOf(t.dataset.v)>-1||t.dataset.v===keep;t.hidden=!on;if(on&&!first)first=t});
@@ -3131,12 +3139,12 @@ var FW=0,FWT,FWE=0;function flyWait(ms){clearTimeout(FWT);FWE=ms?Date.now()+ms:0
 function show(id){var f=flow(),fwd=f.indexOf(id)>f.indexOf(cur)||id==='result',o=byId[cur];if(PDS[id])PD[id]=fwd?0:1e3;clearTimeout(pdT);o.classList.remove('act');o.classList.toggle('out',fwd);o.setAttribute('aria-hidden','true');o.inert=true;
  if(id==='region')$('dach').classList.remove('flown');if(cur==='region'&&fwd){var R1=ans.region||[];$('dach').classList.toggle('solo',R1.length===1&&LAENDER.indexOf(R1[0])>-1)}   // v9.7: übrige Länder erst beim Wechsel ausblenden
  var done0=fwd&&cp[parentOf(cur)]&&parentOf(cur)!==parentOf(id)?cp[parentOf(cur)]:null;var fw=0,inn=parentOf(cur)===parentOf(id);   // v15 P8: Wechsel innerhalb eines Schritts (Branche→Fokus) ohne Flug; Branchen-Flug erst nach der Fokus-Frage
- if(fwd&&inn);else if(fwd&&parentOf(cur)==='branche'&&OB.r&&(fw=brFly(byId.branche)));else if(fwd&&cp[parentOf(cur)]&&cur!=='region'&&cur!=='intro'&&!(KMO&&parentOf(cur)==='region'))fw=ghFly(o,cp[parentOf(cur)],cur==='zielgruppe');flyWait(fw===true?0:fw);if(fw&&fw!==true){FLYH[parentOf(cur)]=Date.now()+fw;setTimeout(ui,fw+30)}KMF=cur;cur=id;if(id==='warum')anlassTexte();var s=byId[id];o.classList.add('wch');s.classList.add('wch');clearTimeout(show.tx);show.tx=setTimeout(function(){d.querySelectorAll('.step.wch').forEach(function(e){e.classList.remove('wch')})},800);s.style.transition='none';s.classList.toggle('out',!fwd);s.classList.add('in0');void s.offsetWidth;s.style.transition='';s.classList.remove('out','in0');s.classList.add('act');
+ if(fwd&&inn);else if(!done&&fwd&&parentOf(cur)==='branche'&&OB.r&&(fw=brFly(byId.branche)));else if(!done&&fwd&&cp[parentOf(cur)]&&cur!=='region'&&cur!=='intro'&&!(KMO&&parentOf(cur)==='region'))fw=ghFly(o,cp[parentOf(cur)],cur==='zielgruppe');flyWait(fw===true?0:fw);if(fw&&fw!==true){FLYH[parentOf(cur)]=Date.now()+fw;setTimeout(ui,fw+30)}KMF=cur;cur=id;if(id==='warum')anlassTexte();var s=byId[id];o.classList.add('wch');s.classList.add('wch');clearTimeout(show.tx);show.tx=setTimeout(function(){d.querySelectorAll('.step.wch').forEach(function(e){e.classList.remove('wch')})},800);s.style.transition='none';s.classList.toggle('out',!fwd);s.classList.add('in0');void s.offsetWidth;s.style.transition='';s.classList.remove('out','in0');s.classList.add('act');
  if(done0&&!RM()){done0.classList.remove('gl');void done0.getBBox();done0.classList.add('gl');setTimeout(function(){done0.classList.remove('gl')},900)}s.removeAttribute('aria-hidden');s.inert=false;
  if(id!=='result')byId.result.classList.remove('tz2');if(id!=='ladeB')byId.ladeB.classList.remove('lw');if(id==='result'){requestAnimationFrame(fitRes);RET=null;if(fwd)setTimeout(combMerge,0)}if(cur!=='result')rsStop();
  if(id==='intro'){card.classList.remove('open');card.classList.add('intro-on');loop(900)}else card.classList.remove('intro-on');
  if(id==='d3b'){$('q-satTel').hidden=!has('kanaele','Telefon');$('q-satOn').hidden=!has('kanaele','Online-Marketing');satSync()}
- prep(id);pdRender();if(id==='result'){render();rsBuild()}if(id==='done'||id==='fin')finAnim();if(id==='fin'){svClear();SV.off=true}else if(id==='done'&&!(result&&result.passt)){svClear();SV.off=true}if(id==='region')dachSync();ui();evStep(id);
+ prep(id);pdRender();if(id==='result'){render();rsBuild()}if(id==='done'||id==='fin')finAnim();if(id==='fin'){svClear();SV.off=true}else if(id==='done'){svClear();SV.off=true}if(id==='region')dachSync();ui();evStep(id);
  var t=id==='branche'||id==='zielgruppe'?s.querySelector('h2'):s.querySelector('[aria-checked=true],[aria-pressed=true]')||s.querySelector('.tile,.tx')||s;if(t.tagName==='H2')t.tabIndex=-1;setTimeout(function(){try{t.focus({preventScroll:true})}catch(e){}},40)}
 function answers(){var f=flow(),a={pfad:ans.pfad||'schnell'};if(ans.nachtraeglichGenau)a.nachtraeglichGenau=true;
  all.forEach(function(s){if(f.indexOf(s.dataset.id)<0)return;groups(s).forEach(function(g){var k=g.dataset.key;if(ans[k]!=null&&k!=='pfad')a[k]=ans[k]});
@@ -3801,7 +3809,7 @@ function herkunft(a,r){var h={},Z=(r&&r.annahmen)||[];Object.keys(a).forEach(fun
  if(!ans.kunden)h.kunden='abgeleitet';if(a.zielgruppe){h.zielgruppe=a.zielgruppe.buendel.length||a.zielgruppe.branchen.length||a.zielgruppe.alle?'angegeben':'angenommen';h.zielgruppeGroesse=a.zielgruppe.groesseVorbelegt?'vorbelegt':'angegeben'}
  if(a.brancheChips&&!a.brancheChips.length)h.brancheChips=BR.pso[a.branche]?'angegeben':'vorbelegt';return h}
 function msg(t){var m=$('msg');if(!t){m.textContent='';return}m.textContent='';requestAnimationFrame(function(){m.textContent=t})}
-function next(){if(busy||FW||!valid())return;if(TZ2&&cur==='result'){TZ2=false;return show('fin')}if(PDS[cur]&&!pdLast())return pdNext();if(cur==='kontakt')return submit();var f=flow(),n=f[f.indexOf(cur)+1];if(cur==='schaerfen'&&n==='fin'&&!RET){upd(false);nsOpen();return}if(isEn(cur))upd(n==='fin');
+function next(){if(busy||FW||!valid())return;if(cur==='genauer')return;if(done&&cur==='result'&&!TZ2)return show('done');if(TZ2&&cur==='result'){TZ2=false;return show('fin')}if(PDS[cur]&&!pdLast())return pdNext();if(cur==='kontakt')return submit();var f=flow(),n=f[f.indexOf(cur)+1];
  if(RET&&cur!=='result'){if(!(n&&byId[n].dataset.parent===RET)){RET=null;return show('result')}}   // v9.2 (R): nach „ändern“ direkt zur neuen Auswertung
  if(n==='ladeB')return loadB();if(!RET&&parentOf(cur)==='region'&&(n==='zielgruppe'||n==='segmente')&&kmx(function(){KMO=1;show(n);KMO=0}))return;show(n)}
 $('next').addEventListener('click',function(e){var F=$('f');if(cur==='kontakt'&&F.requestSubmit&&!busy){try{F.requestSubmit();return}catch(x){}}next(e)});   // v18 B: echtes submit-Ereignis, damit Chrome/Safari Kontakt speichern anbieten
@@ -3815,8 +3823,8 @@ st0.addEventListener('mouseenter',function(){if(!matchMedia('(hover:hover)').mat
 st0.addEventListener('mouseleave',function(){if(!hov)return;hov=false;card.classList.remove('lit');loop(700)});
 loop(900);
 st0.addEventListener('click',function(){if(card.classList.contains('open'))return;clearTimeout(lt);card.classList.remove('pz','wv','lit');
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){card.classList.remove('intro-on');return show('typ')}
- card.classList.add('open');setTimeout(function(){show('typ')},400);setTimeout(function(){card.classList.remove('open')},900)});
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){card.classList.remove('intro-on');return show(mwFirst())}
+ card.classList.add('open');setTimeout(function(){show(mwFirst())},400);setTimeout(function(){card.classList.remove('open')},900)});
 /* v9.2 (C): Zurück geht zuerst eine Unterseite zurück (Ebene im Branchen-Baum, Teilfrage, Suche), erst dann einen Schritt */
 function subBack(){if(cur==='branche')return brBack();
  if(cur==='zielgruppe'&&($('zgSuche').value.trim()||byId.zielgruppe.classList.contains('sfoc'))){$('zgSuche').value='';byId.zielgruppe.classList.remove('sfoc');$('zgSuche').blur();zgRender();return true}
@@ -3843,8 +3851,8 @@ function kpZgJe(z){try{var pre=(z.vorauswahl||[]),fin=[].concat((z.neu&&z.neu.bu
  return alle.map(function(c){return {code:c,name:kpNm(c),vorausgewaehlt:pre.indexOf(c)>-1,gewaehlt:fin.indexOf(c)>-1||fin.some(function(f){return f.indexOf(c+'.')===0})}})}catch(e){return []}}
 var kpLast={id:'',email:''};   // v18 Wix P8: Lead-ID bei erneutem Senden (gleiche E-Mail) behalten
 function submit(){msg('');if(!chk())return;setBusy(true);var em0=$('email').value.trim().toLowerCase();reqId=kpLast.id&&kpLast.email===em0?kpLast.id:'kp'+Date.now()+Math.random().toString(36).slice(2,7);kpLast={id:reqId,email:em0};
- var a=answers(),r,web=$('web').value.trim();if(web)a.website=web.slice(0,120);r=K.evaluate(a);a.persona=r.persona;if(r.personaNeben)a.personaNeben=r.personaNeben;a.herkunft=herkunft(a,r);if(PRE.von)a.herkunft.einstieg=PRE.von;if(preUnveraendert()){a.herkunft.branche='vorbelegt';a.herkunft.brancheNeu='vorbelegt'}
- var data={pfad:a.pfad,answers:a,result:r,website:a.website||'',wunschkunden:a.wunschkunden||'',name:$('name').value.trim(),firma:$('firma').value.trim(),email:$('email').value.trim(),telefon:telV(),consent:true,agb:true,anrede:$('anrede').value,rolle:$('rolle').value.trim(),v2:v3Out(),tendenzVorher:prev?(prev.passt?prev.potenzial+' · Paket '+prev.paket:'passt nicht'):'',page:d.referrer||'',einstieg:PRE.von||'',formVersion:'v4.0',
+ var a=answers(),r,web=$('web').value.trim();if(web)a.website=web.slice(0,120);r=K.evaluate(a);result=r;a.pfad='kurz';a.persona=r.persona;if(r.personaNeben)a.personaNeben=r.personaNeben;a.herkunft=herkunft(a,r);if(PRE.von)a.herkunft.einstieg=PRE.von;if(preUnveraendert()){a.herkunft.branche='vorbelegt';a.herkunft.brancheNeu='vorbelegt'}
+ var data={pfad:a.pfad,answers:a,result:r,website:a.website||'',wunschkunden:a.wunschkunden||'',name:$('name').value.trim(),firma:$('firma').value.trim(),email:$('email').value.trim(),telefon:telV(),consent:true,agb:true,anrede:$('anrede').value,rolle:$('rolle').value.trim(),v2:v3Out(),tendenzVorher:prev?(prev.passt?prev.potenzial+' · Paket '+prev.paket:'passt nicht'):'',page:d.referrer||'',einstieg:PRE.von||'',formVersion:MW_V,kurzanfrage:true,tendenzGezeigt:false,
   rueckruf:$('rr').checked?{gewuenscht:true,zeitfenster:ans.rueckrufZeit||''}:null,antwortformat:$('rr').checked?'Telefon':'Mail',
   leadId:reqId,zeitstempel:kpNow(),fokusKernbereichName:a.fokusKernbereich?kpNm(a.fokusKernbereich):'',
   zielgruppeKlartext:a.zielgruppe?{vorauswahlNamen:(a.zielgruppe.vorauswahl||[]).map(kpNm),endauswahlNamen:a.zielgruppe.namen||[],je:kpZgJe(a.zielgruppe),vorauswahlGeaendert:!!a.zielgruppe.vorauswahlGeaendert,groesseVorbelegt:!!a.zielgruppe.groesseVorbelegt}:null,
@@ -3853,9 +3861,11 @@ function submit(){msg('');if(!chk())return;setBusy(true);var em0=$('email').valu
   ansprechpartner:{id:KP_PERSON.id,name:KP_PERSON.name},
   schutz:{hp:($('kpHp')&&$('kpHp').value||'').slice(0,200),dauerSek:Math.round((Date.now()-KP_T0)/1000)},
   geraet:{breite:innerWidth,hoehe:innerHeight,mobil:innerWidth<600,ua:navigator.userAgent.slice(0,200)}};
- if(KP_TESTMODUS){console.info('[TESTMODUS] kp-lead simuliert, nichts gesendet',data);var rq=reqId;setTimeout(function(){dispatchEvent(new MessageEvent('message',{data:{type:'kp-lead-result',id:rq,ok:true}}))},600)}   // v15: simuliertes Senden
- else try{kpSend({type:'kp-lead',id:reqId,data:data})}catch(e){}
- clearTimeout(timer);timer=setTimeout(function(){fail('Die Übermittlung hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt.')},8000)}
+  mwKurz(data,r);var mwGo=function(){data.schutz.dauerSek=Math.round((Date.now()-KP_T0)/1000);   // MITTELWEG: der Worker verwirft Anfragen unter 15 s still – kurze Formulare warten bis 16 s
+  if(KP_TESTMODUS){console.info('[TESTMODUS] kp-lead simuliert, nichts gesendet',data);var rq=reqId;setTimeout(function(){dispatchEvent(new MessageEvent('message',{data:{type:'kp-lead-result',id:rq,ok:true}}))},600)}
+  else try{kpSend({type:'kp-lead',id:reqId,data:data})}catch(e){}
+  clearTimeout(timer);timer=setTimeout(function(){fail('Die Übermittlung hat nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt.')},8000)};
+  var mwW=16000-(Date.now()-KP_T0);if(mwW>0)setTimeout(mwGo,mwW);else mwGo()}
 /* ===================== v16: Satz-Logik „Genauer werden“ (Quelle: tests/satz.js, SATZLOGIK.md) ===================== */
 /* v16 KPSatz – Satz unter „Genauer werden · empfohlen“ (Danke-Seite). Gleiche Datei im Formular eingebettet und in tests/alle.js geprüft.
    Bausteine: E = Erwartung (Art und Weise), Z = Ziel (zu-Infinitiv, orange), A = Anstoß (dass-Satz, orange). Kollisionsregeln K1–K13. */
@@ -4040,7 +4050,7 @@ $('rr').addEventListener('change',function(){var on=this.checked,b=$('rrBox');$(
    Gespeichert: Schritt, Antworten, Freitexte, Branchen-/Zielgruppen-/Regionsauswahl, Detailpfad-Stand, Lead-ID (nach dem Absenden).
    NICHT gespeichert: Name, Firma, E-Mail, Telefon, Website (personenbezogen) – diese Felder bleiben nach einem Reload leer.
    Ablauf nach 14 Tagen. Nach „fin“ oder „Nein, danke“ wird alles gelöscht. Blockierter Speicher (Wix-iframe, Privatmodus): still ohne Speichern. */
-var SV={key:'kp-formular-v4',ttl:14*864e5,q:0,off:false,ls:(function(){try{var l=window.localStorage,x='__kp_t';l.setItem(x,'1');l.removeItem(x);return l}catch(e){return null}})()};
+var SV={key:'kp-formular-v5',ttl:14*864e5,q:0,off:false,ls:(function(){try{var l=window.localStorage,x='__kp_t';l.setItem(x,'1');l.removeItem(x);return l}catch(e){return null}})()};
 var SVX=['name','firma','email','tel','web'];
 function svCopy(o){var r={};Object.keys(o||{}).forEach(function(k){try{var v=JSON.stringify(o[k]);if(v!==undefined)r[k]=JSON.parse(v)}catch(e){}});return r}
 function svSave(){clearTimeout(SV.q);SV.q=0;if(!SV.ls||SV.off)return;if(cur==='intro'||cur==='fin')return;
@@ -4163,7 +4173,7 @@ var KP_PERSON=(function(){var i=null;try{i=sessionStorage.getItem('kpPerson')}ca
  if(av){av.textContent=P.kurz;if(P.foto){var im=new Image();im.alt='';im.onload=function(){av.textContent='';av.appendChild(im)};im.src=P.foto}}})();
 function fail(t){clearTimeout(timer);reqId='';setBusy(false);msg(t)}
 addEventListener('message',function(e){var m=e.data;if(!m||m.type!=='kp-lead-result'||!reqId||m.id!==reqId)return;clearTimeout(timer);reqId='';
- if(m.ok){LEAD=m.id;doneTexte();busy=false;ev('submit',{pfad:result&&result.pfad||'',potenzial:result&&result.potenzial||'',paket:result&&result.paket||''});done=true;show('done')}else fail('Die Übermittlung hat leider nicht geklappt. Bitte versuchen Sie es erneut.')});
+ if(m.ok){LEAD=m.id;doneTexte();busy=false;ev('submit',{pfad:'kurz'});done=true;MW.sent=mwSig(false);show('genauer')}else fail('Die Übermittlung hat nicht geklappt. Bitte versuchen Sie es erneut.')});
 /* v18.2-gh: Ländervorwahl passend vorwählen – zuerst nach der Handynummer (AT 06…, DE 015/016/017…, CH 075–079), dann nach der Endung der E-Mail-Domain (.at/.ch/.li/.de),
    sonst nach der gewählten Region (nur ein Land gewählt). Nicht, wenn der Besucher die Vorwahl selbst geändert
    oder eine Vorwahl ins Feld getippt hat. */
@@ -5427,7 +5437,7 @@ function v2Oeffnen(modus) {
   card.classList.remove("pz", "wv", "lit", "open");
   if (rm) {
     fertig();
-    show("typ");
+    show(mwFirst());
     return;
   }
   var H6 = [];
@@ -5533,7 +5543,7 @@ function v2Oeffnen(modus) {
       if (gezeigt) return;
       gezeigt = true;
       card.classList.add("direkt");
-      show("typ");
+      show(mwFirst());
       V2.buSig = "";
     };
   if (web) zeige();
@@ -5544,7 +5554,7 @@ function v2Oeffnen(modus) {
     requestAnimationFrame(function (n0) {
       if (!bau()) {
         fertig();
-        if (!gezeigt) show("typ");
+        if (!gezeigt) show(mwFirst());
         return;
       }
       cv.classList.add("laeuft");
@@ -6887,7 +6897,7 @@ function v4Inhalt(a, Zl, S) {
   var werT = { "Geschäftsführung": " für Ihre Geschäftsführung", "Eine Person im Vertrieb": " für Ihren Vertrieb", "Ein Vertriebsteam": " für Ihr Vertriebsteam" }[a.termine] || "";
   var L = {
     markt: { k: "Marktzahlen mit Potenzialbewertung", t: mit ? "Rund " + K.rund(Zl.zk) + " Zielbetriebe " + wo + (n > 1 ? ", je Zielgruppe bewertet" : ", nach Größe und Dichte bewertet") : "Ihr Zielmarkt in Zahlen, nach Potenzial bewertet" },
-    zeit: { k: "Timeline", t: "Wie lange jeder GeoCluster läuft und wann die ersten Termine in Ihrem Kalender stehen" + startT },
+    zeit: { k: "Timeline", t: "Wie viel Zeit jeder GeoCluster bekommt und wann die ersten Termine in Ihrem Kalender stehen" + startT },
     gcc: { k: "GCC-Strategie für Ihre Situation", t: "Angewendet auf " + (n > 1 ? "Ihre " + n + " Zielgruppen" : top ? top : "Ihre Zielgruppe") + ": Reihenfolge, Ansprache und der Effekt auf Ihren Markt – GeoCluster für GeoCluster sichtbarer" },
     erg: { k: "Erwartete Ergebnisse", t: "Qualifizierte Termine mit vorgewärmten Kontakten" + werT + (a.kapazitaet ? ", abgestimmt auf Ihre Kapazität von " + ({ "bis 10": "bis zu 10" }[a.kapazitaet] || a.kapazitaet) + " Terminen im Monat" : "") }
   };
@@ -7090,7 +7100,7 @@ function v4Doc(a, Zl) {
   } else p3 = '<div class="v4sh"><span class="v4kk">01 · Marktzahlen und Potenzial</span><h4>Ihr Zielmarkt in Zahlen</h4></div>' + gl([94, 88, 91, 76, 86, 60]);
   p3 = '<div class="v4pg">' + kopf + p3 + fuss(3) + "</div>";
   var mon = function (k) { var d0 = new Date(); d0.setDate(1); d0.setMonth(d0.getMonth() + k); return V4MON[d0.getMonth()].slice(0, 3); }, st = { "In den nächsten 1–2 Monaten": 1, "In 3–6 Monaten": 3 }[a.wunschstart] || 0;
-  var p4 = '<div class="v4pg v4sk">' + kopf + '<div class="v4sh"><span class="v4kk">02 · Timeline</span><h4>Wie lange jeder GeoCluster läuft</h4></div><div class="v4tl"><div class="v4tm">' + [0, 1, 2, 3, 4, 5].map(function (k) { return "<span>" + mon(st + k) + "</span>"; }).join("") + "</div>" +
+  var p4 = '<div class="v4pg v4sk">' + kopf + '<div class="v4sh"><span class="v4kk">02 · Timeline</span><h4>Wie viel Zeit jeder GeoCluster bekommt</h4></div><div class="v4tl"><div class="v4tm">' + [0, 1, 2, 3, 4, 5].map(function (k) { return "<span>" + mon(st + k) + "</span>"; }).join("") + "</div>" +
     [[0, 2], [1, 3], [3, 2], [4, 2]].map(function (r, i) { return '<div class="v4tr"><span>GeoCluster ' + (i + 1) + '</span><i style="margin-left:' + (r[0] * 16.66) + "%;width:" + (r[1] * 16.66) + '%" class="' + (i ? "" : "o") + '"></i></div>'; }).join("") + "</div>" + gl([90, 82, 88, 64]) + fuss(4) + "</div>";
   var p5 = '<div class="v4pg v4sk">' + kopf + '<div class="v4sh"><span class="v4kk">03 · GCC-Strategie</span><h4>Angewendet auf Ihre Situation</h4></div><b class="v4uh">Reihenfolge der Zielgruppen</b>' + (S.length > 1 ? '<ul class="v4rf" data-jg="1">' + S.map(function (s) { return '<li>' + v2Esc(s.name) + '</li>'; }).join('') + '</ul>' : gl([90])) + gl([84, 70]) + '<b class="v4uh">Ansprache</b>' + gl([88, 94, 70]) + '<b class="v4uh">Effekt auf Ihren Markt</b>' + gl([84, 90, 58]) + '<span class="v4kk v4kk2">04 · Erwartete Ergebnisse</span>' + gl([80, 66]) + fuss(5) + "</div>";
   V4.docSeiten = [p1, p2, p3, p4, p5];
@@ -7392,6 +7402,77 @@ function tdV(v) {
   }
 })();
 
+
+/* ===================== MITTELWEG 2026-12-16: Kurzteil -> Kontakt -> optional „Ersteinschätzung genauer machen“ =====================
+   Phasen: kurz (Branche, Region, Zielgruppe, Markt) · kontakt · genauer (Brücke, optionale Fragen, Tendenz) · danke.
+   Nach dem Absenden geht jede Änderung entprellt (800 ms, höchstens eine Nachricht unterwegs, mind. 1,1 s Abstand) als kumulatives
+   kp-lead-update an dieselbe Lead-ID; beim Verlassen der Seite per sendBeacon (Ersatz: fetch keepalive). seq = Zeitstempel (steigt auch nach Neuladen). */
+var MW_V='v5.0-kurz';
+var MW_KURZ=['branche','fokus','region','regionDetail','teilregion','regionAndere','zielgruppe','b2c','markt'];
+var MW_KMAIN={fokus:'branche',regionDetail:'region',teilregion:'region',regionAndere:'region',b2c:'zielgruppe'};
+var MW_OPT=['typ','segmente','auftragswert','uebergabe','warum','start','angebot2','schaerfen'];
+var MW={sent:'',qsig:'',seq:0,t:0,fl:false,pend:false,step:'',last:0,fertig:false,fsent:false,nein:false};
+function mwPhase(id,f){id=id||cur;if(id==='intro')return 'start';if(id==='done'||id==='fin')return 'danke';if(id==='kontakt')return 'kontakt';f=f||flow();var i=f.indexOf(id);return i>-1&&i<f.indexOf('kontakt')?'kurz':'genauer'}
+function mwP(id,o){o=o||{};try{var f=flow(),ph=mwPhase(id,f),L=f.filter(function(x){return mwPhase(x,f)===ph});o.phase=ph;o.phase_schritt=L.indexOf(id)+1;o.phase_schritte=L.length}catch(e){}return o}
+function mwFirst(){if(typeof preUnveraendert==='function'&&preUnveraendert())return fkIds().length>1?'fokus':'region';return 'branche'}
+function mwFirstOpt(){var f=flow();return f[f.indexOf('genauer')+1]}
+function mwBackHide(){return cur==='genauer'||cur==='done'||cur==='fin'||!!done&&cur===mwFirstOpt()}
+function mwSig(fin){var a=answers();delete a.pfad;return JSON.stringify(a)+'|'+(fin?1:0)}
+var MW_KT='Kurzanfrage – Tendenz folgt aus den weiteren Angaben';
+function mwR(r){var o={vorlaeufig:true,hinweis:MW_KT,region:r.region,zielgruppe:r.zielgruppe,zielkundenAngenommen:r.zielkundenAngenommen,version:r.version};if(r.passt===false){o.passt=false;o.grund=r.grund}return o}
+function mwKurz(data,r){var a=data.answers||{};delete a.persona;delete a.personaNeben;data.result=mwR(r);data.gruendeKlartext={abstriche:[],staerken:[]};
+ var t=data.tendenz||{};data.tendenz={ueberschrift:MW_KT,paket:'',text:'',marktUnternehmenRegion:t.marktUnternehmenRegion||null,marktZielunternehmen:t.marktZielunternehmen||null,marktBand:t.marktBand||'',termineProMonat:''}}
+function mwSeq(){var s=Date.now();if(s<=MW.seq)s=MW.seq+1;MW.seq=s;return s}
+function mwMsg(fin){var a=answers();a.pfad='genau';var r=K.evaluate(a);a.persona=r.persona;if(r.personaNeben)a.personaNeben=r.personaNeben;var st=MW.step||cur,hh=byId[st]&&byId[st].querySelector('h2');
+ if(!fin){delete a.persona;delete a.personaNeben}return {type:'kp-lead-update',id:LEAD,data:{answers:a,result:fin?r:mwR(r),vertiefung:{letzterSchritt:st,letzterSchrittTitel:st==='result'?'Ihre Tendenz':hh?(hh.innerText||hh.textContent).replace(/\s+/g,' ').trim():'',abgeschlossen:!!fin},tendenzNeu:fin?{ueberschrift:r.potenzial||'',paket:r.paket||'',text:kpTendenzText(a)}:{ueberschrift:MW_KT,paket:'',text:''},satz:kpSatz(a),formVersion:MW_V,zeitstempel:kpNow(),seq:mwSeq()}}}
+function mwPost(m,unload){if(KP_TESTMODUS){console.info('[TESTMODUS] kp-lead-update simuliert, nichts gesendet',m);return}
+ if(!KP_WEBHOOK){try{window.parent.postMessage(m,'*')}catch(e){}return}
+ var body=JSON.stringify(m),opt={method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:body,keepalive:body.length<60000};
+ if(unload){try{if(navigator.sendBeacon&&navigator.sendBeacon(KP_WEBHOOK,new Blob([body],{type:'text/plain;charset=UTF-8'})))return}catch(e){}try{fetch(KP_WEBHOOK,opt)}catch(e){}return}
+ MW.fl=true;var ok=function(r){MW.fl=false;if(!r||!r.ok){MW.sent='';if((MW.retry=(MW.retry||0)+1)<=3)setTimeout(mwFlush,3000*MW.retry)}else MW.retry=0;if(MW.pend){MW.pend=false;mwFlush()}},no=function(){ok(null)};   // höchstens 3 Wiederholungen (3/6/9 s), danach erst bei der nächsten Änderung oder beim Verlassen
+ try{fetch(KP_WEBHOOK,opt).then(ok,no)}catch(e){no()}}
+function mwFlush(unload){clearTimeout(MW.t);MW.t=0;if(!done||!LEAD||MW.nein)return;var fin=MW.fertig,sig=mwSig(fin);if(sig===MW.sent)return;
+ if(!unload){if(MW.fl){MW.pend=true;return}var w=MW.last+1100-Date.now();if(w>0){MW.t=setTimeout(mwFlush,w);return}}
+ var m=mwMsg(fin);MW.sent=sig;MW.last=Date.now();mwPost(m,unload)}
+function mwQ(){if(!done||!LEAD||MW.nein||cur==='done'||cur==='fin')return;var sig;try{sig=mwSig(MW.fertig)}catch(e){return}if(sig===MW.sent||sig===MW.qsig)return;MW.qsig=sig;MW.step=cur;clearTimeout(MW.t);MW.t=setTimeout(mwFlush,800)}
+function mwLeave(){try{if(done&&LEAD&&!MW.nein&&mwSig(MW.fertig)!==MW.sent)mwFlush(true)}catch(e){}}
+addEventListener('pagehide',mwLeave);d.addEventListener('visibilitychange',function(){if(d.hidden)mwLeave()});
+/* kleine Anzeige für den optionalen Teil (eigene Waben, kleiner, ohne Ziel-Zählung des Kurzteils) */
+var mwO=d.createElementNS(NS,'svg');mwO.id='mwO';mwO.setAttribute('class','mwO');mwO.setAttribute('aria-hidden','true');comb.parentNode.insertBefore(mwO,comb.nextSibling);
+function mwORender(){var f=flow(),M=MW_OPT.filter(function(x){return f.indexOf(x)>-1}).concat(['result']),k=M.indexOf(cur),r=5.2,dx=12.2,W=M.length*dx+2,h='';
+ if(k<0&&cur!=='result')k=-1;mwO.setAttribute('viewBox','0 0 '+W.toFixed(1)+' 14');mwO.style.width=(W*1.15).toFixed(0)+'px';
+ M.forEach(function(x,i){var c=(i===k?'cur':i<k?'on':'')+(x==='result'?' goal':'');h+='<polygon class="'+c+'" points="'+hexPts(1+dx/2+i*dx,7,r)+'"/>'+(x==='result'?'<circle cx="'+(1+dx/2+i*dx).toFixed(1)+'" cy="7" r="1.6" class="gm'+(i<=k?' on':'')+'"/>':'')});mwO.innerHTML=h}
+function mwUi(){var f=flow(),sn=$('stepno'),opt=!!done&&(MW_OPT.indexOf(cur)>-1||cur==='result');
+ card.classList.toggle('mwgen',!!done);card.classList.toggle('mwopt',opt);if(opt)mwORender();
+ var t=null;if(cur==='intro')t='Ca. 1 Minute bis zur Anfrage';
+ else if(!done&&MW_KURZ.indexOf(cur)>-1){var M=['branche','region','zielgruppe','markt'].filter(function(x){return f.indexOf(x)>-1}),k=M.indexOf(MW_KMAIN[cur]||cur)+1;t='Schritt '+k+' von '+(M.length+1)+(typeof V4THEMA!=='undefined'&&V4THEMA&&V4THEMA[cur]?' · '+V4THEMA[cur]:'')}
+ else if(cur==='genauer')t='Gesendet';
+ else if(done&&cur==='result')t='Optional · Ihre Tendenz';
+ else if(opt){var O=MW_OPT.filter(function(x){return f.indexOf(x)>-1});t='Optional · Frage '+(O.indexOf(cur)+1)+' von '+O.length}
+ else if(done&&cur!=='done'&&cur!=='fin')t='Optional · Ihre Angaben';
+ if(t!=null)sn.textContent=t;
+ if(cur==='result'&&done&&!busy)$('next').textContent='Weiter';
+ $('mwZ').hidden=cur!=='kontakt';mwQ()}
+var mwU0=ui;ui=function(){mwU0.apply(this,arguments);try{mwUi()}catch(e){try{console.error('mwUi',e)}catch(x){}}};
+/* Markt-Schritt: die Zahl als ein Satz („rund“, keine Zusage) */
+function mwMarkt(){var a=answers(),Z=v2Zahlen(a),p=$('mwMz');if(!p){p=d.createElement('p');p.id='mwMz';p.className='sub mwmz';var hh=$('h-markt');hh.parentNode.insertBefore(p,hh.nextSibling)}
+ var w='';try{w=K.regionIn(a)||''}catch(e){}var W=w?w.charAt(0).toUpperCase()+w.slice(1):'In Ihrer Region';
+ if(Z.zk!=null)p.innerHTML=esc(W)+' gibt es <b>'+(Z.ober?'bis zu ':'rund ')+K.rund(Z.zk)+'</b> passende Unternehmen.';
+ else if(Z.u!=null)p.innerHTML=esc(W)+' gibt es <b>rund '+K.rund(Z.u)+'</b> Unternehmen.';
+ p.hidden=Z.zk==null&&Z.u==null}
+var mwS0=show;show=function(id){var x=mwS0.apply(this,arguments);try{
+ if(id==='markt')mwMarkt();
+ if(id==='result'&&done&&!MW.fsent){MW.fsent=true;MW.fertig=true;MW.step='result';mwFlush();ev('genauer_abschluss',mwP('result',{}))}
+ }catch(e){try{console.error('mwShow',e)}catch(x2){}}return x};
+var mwD0=doneTexte;doneTexte=function(){var x=mwD0.apply(this,arguments);try{$('vt').hidden=true}catch(e){}return x};
+$('mwJa').addEventListener('click',function(){ans.vertiefen=true;ans.pfad='genau';ev('genauer_start',mwP('genauer',{}));show(mwFirstOpt())});
+$('mwNein').addEventListener('click',function(){if(MW.nein)return;MW.nein=true;clearTimeout(MW.t);if(LEAD)mwPost({type:'kp-lead-update',id:LEAD,data:{vertiefung:{abgelehnt:true},satz:kpSatz(answers()),formVersion:MW_V,zeitstempel:kpNow()}});ev('vertiefung_nein',mwP('genauer',{}));show('done')});
+/* Kontakt: Rolle und Website ausblenden (Website wird wie bisher aus der Firmen-E-Mail abgeleitet und mitgesendet) */
+['rolle','web'].forEach(function(id){var f=$(id)&&$(id).closest('.f');if(f)f.classList.add('mwx')});
+/* Feedback zieht von der früheren Schluss-Seite auf die Danke-Seite */
+(function(){var fb=$('fb'),w=byId.done&&byId.done.querySelector('.dkw'),z=w&&w.querySelector(':scope>.zw');if(fb&&w)w.insertBefore(fb,z||null)})();
+ui();
+
 })();
 </script>
 <script>
@@ -7559,6 +7640,6 @@ b.addEventListener('click',function(){tx=ty=0;kick()});})();
 #tdSw{position:fixed;left:8px;bottom:8px;z-index:99;display:flex;gap:4px;align-items:center;padding:4px 6px;border-radius:6px;background:#ff6b00;color:#0B1521;font:600 11px/1.2 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 #tdSw button{font:inherit;border:0;border-radius:4px;padding:3px 7px;background:#f5f0eb;color:#0B1521;cursor:pointer}
 #tdSw button[aria-pressed=true]{background:#0B1521;color:#f5f0eb}
-</style>
+/* intro-links 15.12. */.card .step.intro{align-items:flex-start!important;text-align:left!important}.card .step.intro .itx,.card .step.intro .ism{text-align:left!important}.card .step.intro .ili{align-items:flex-start!important;justify-content:flex-start!important}.card .step.intro .ili li{text-align:left!important}.card .step.intro .ctaz{align-self:flex-start!important;margin-left:0!important;justify-content:flex-start!important}.card .step.intro .ip{margin-left:0!important;margin-right:0!important}/* MITTELWEG 16.12. */.card.mwgen #comb{display:none}#mwO{display:none;flex:0 0 auto;height:16px;align-self:center;opacity:.9}.card.mwopt #mwO{display:block}#mwO polygon{fill:none;stroke:#2f4560;stroke-width:1.3}#mwO polygon.on{fill:var(--o);stroke:#ff8a33}#mwO polygon.cur{stroke:var(--o)}#mwO circle{fill:#2f4560}#mwO circle.on{fill:#0B1521}.foot{flex-wrap:wrap}.mwz{flex:0 0 100%;order:3;margin:8px 0 0;font-size:12.5px;line-height:1.45;color:#9fb2c8;text-align:left}.mwz[hidden]{display:none}.mwo{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--o)}.step.mwg{align-items:stretch;text-align:left}.mwv{margin:20px 0 0;max-width:560px}.mwv .vtb{margin-top:16px}.mwv .vtb .btn{flex:0 1 auto;min-width:180px}[data-id=kontakt] .f.mwx{display:none}[data-id=kontakt] .trust span:nth-child(2){display:none}.mwmz{color:#f5f0eb}.mwmz b{color:#f5f0eb}/* START VARIANTE A 18.12. */.card .step.intro{justify-content:center!important;padding-top:24px;padding-bottom:24px}.card .step.intro .ctaz{flex:0 0 auto!important;align-self:center!important;margin:30px auto 0!important;justify-content:center!important;width:auto!important}.card .step.intro .ism{text-align:center!important;align-self:center;margin-top:12px;text-wrap:balance;max-width:520px}.card .step.intro .wb{align-self:center}/* Variante A: Kopf zentriert, Punkte linksbündig in einer schmalen Box */.card .step.intro{align-items:center!important}.card .step.intro .itx{text-align:center!important;max-width:760px;margin:0 auto}.card .step.intro .ip{margin:12px auto 0!important;text-align:center;text-wrap:balance}.card .step.intro h2{text-wrap:balance}.card .step.intro .ili{align-items:stretch!important;max-width:520px;width:100%;margin:26px auto 0!important;padding:16px 20px;gap:14px!important;border:1px solid rgba(138,166,204,.18);border-radius:12px;background:rgba(14,24,36,.78);box-shadow:0 10px 30px rgba(0,0,0,.25);text-align:left}.card .step.intro .ili li{display:grid;grid-template-columns:12px 1fr;column-gap:12px;row-gap:2px;align-items:start;text-align:left!important;font-size:14px;line-height:1.45;padding:0}.card .step.intro .ili li::before{position:static!important;grid-row:1 / span 2;margin:4px 0 0!important}.card .step.intro .ili li b,.card .step.intro .ili li span{grid-column:2;display:block}@media (max-width:600px){.card .step.intro .ili{padding:14px 16px}.card .step.intro .ili li{font-size:13.5px}}</style>
 </body>
 </html>
